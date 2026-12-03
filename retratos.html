@@ -641,6 +641,24 @@ form.leaving{opacity:0;transform:translateY(-12px)}
 .quote details.more summary::before{content:"+ ";color:var(--ink)}
 .quote details.more[open] summary::before{content:"– "}
 .quote details.more textarea{margin-top:10px}
+
+/* retratos: hero subline + negativo/impresión/digital */
+.hero .sub{font-size:17px;line-height:1.45;color:rgba(255,255,255,.88);max-width:26em;margin:-8px 0 26px}
+.trio{margin-bottom:clamp(72px,9vw,136px)}
+.trio-head{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,32px);margin-left:calc(120px + clamp(12px,2vw,32px));border-bottom:1px solid #d6d1c8;padding-bottom:12px}
+.trio-row{display:grid;grid-template-columns:120px 1fr;gap:clamp(12px,2vw,32px);padding:clamp(20px,3vw,40px) 0;border-bottom:1px solid #d6d1c8}
+.trio-cells,.trio-head{max-width:880px}
+.trio-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,32px)}
+.trio .frame{aspect-ratio:4/5;background:#e4dfd6}
+.trio .frame.ph{background:repeating-linear-gradient(135deg,#e4dfd6 0 12px,#ebe7df 12px 24px)}
+.trio .tcell .cap{display:none}
+@media (max-width:600px){
+  .hero .sub{color:var(--body);margin:-6px 0 22px}
+  .trio-head{display:none}
+  .trio-row{grid-template-columns:1fr;gap:12px}
+  .trio-cells{gap:8px}
+  .trio .tcell .cap{display:block;margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -665,6 +683,7 @@ form.leaving{opacity:0;transform:translateY(-12px)}
   <div class="copy">
     <p class="label">Retrato para todos · Ciudad de México</p>
     <h1 class="serif"><span class="ln"><span>Un retrato con dirección,</span></span> <span class="ln"><span>no solo <em>poses.</em></span></span></h1>
+    <p class="sub">Un retrato captura tu esencia y se vuelve atemporal.</p>
     <a class="btn" href="#reservar" data-cta="hero">Reservar sesión</a>
   </div>
   <p class="credit"><span class="cd">Eugenia · Editorial</span><span class="cm">Omar Chaparro · Actor</span></p>
@@ -679,7 +698,7 @@ form.leaving{opacity:0;transform:translateY(-12px)}
     </picture></figure>
     <div>
       <span class="label" data-reveal="up">Sobre Luis</span>
-      <h2 class="serif" id="about-title" data-reveal="lines">Retratos de portada, para cualquier persona.</h2>
+      <h2 class="serif" id="about-title" data-reveal="lines">Retratos para cualquier persona.</h2>
       <p data-reveal="up">La fotografía ha sido mi vida desde los 16 años; llegué a ella desde las artes visuales. He retratado a actores, chefs, deportistas y personalidades para revistas y campañas. Esa misma dirección es para ti. No necesitas ser famoso ni saber posar: yo te dirijo para lograr un retrato que muestre lo mejor de quién eres, con elegancia y sin poses forzadas.</p>
       <p class="label meta" data-reveal="up">Ciudad de México</p>
     </div>
@@ -715,7 +734,7 @@ form.leaving{opacity:0;transform:translateY(-12px)}
 <!-- 5 STATEMENT -->
 <section class="statement" aria-label="Dirección">
   <div class="wrap">
-    <p class="serif" data-reveal="lines">Te dirijo en cada toma: <em>cómo pararte, dónde mirar, qué hacer con las manos.</em></p>
+    <p class="serif" data-reveal="lines">Es para ti: tu personalidad a través de la cámara. <em>Mi trabajo es que seas tú en cada toma.</em></p>
     <a class="tlink" href="#reservar" data-cta="statement">Reservar sesión</a>
   </div>
 </section>
@@ -740,6 +759,11 @@ form.leaving{opacity:0;transform:translateY(-12px)}
     <div class="intro">
       <h2 class="serif" id="film-title" data-reveal="lines">En la era de la IA, el negativo es prueba de que estuviste ahí.</h2>
       <p data-reveal="up">Además del retrato digital, hago retratos en película, revelados a mano y entregados como una pieza física enmarcada. Una imagen que no se puede generar, solo vivir.</p>
+    </div>
+    <!-- Negativo / Impresión / Digital: 2 sessions. TODO: frames are empty until Luis sends the scans (Sat Dec 5) -->
+    <div class="trio" data-reveal="up">
+      <div class="trio-head" aria-hidden="true"><span class="label">Negativo</span><span class="label">Impresión</span><span class="label">Digital</span></div>
+      <div class="trio-row"><span class="label trio-n">Sesión 01</span><div class="trio-cells"><figure class="tcell"><div class="frame ph" data-trio="1-Negativo"></div><figcaption class="cap"><span class="rl">Negativo</span></figcaption></figure><figure class="tcell"><div class="frame ph" data-trio="1-Impresión"></div><figcaption class="cap"><span class="rl">Impresión</span></figcaption></figure><figure class="tcell"><div class="frame ph" data-trio="1-Digital"></div><figcaption class="cap"><span class="rl">Digital</span></figcaption></figure></div></div><div class="trio-row"><span class="label trio-n">Sesión 02</span><div class="trio-cells"><figure class="tcell"><div class="frame ph" data-trio="2-Negativo"></div><figcaption class="cap"><span class="rl">Negativo</span></figcaption></figure><figure class="tcell"><div class="frame ph" data-trio="2-Impresión"></div><figcaption class="cap"><span class="rl">Impresión</span></figcaption></figure><figure class="tcell"><div class="frame ph" data-trio="2-Digital"></div><figcaption class="cap"><span class="rl">Digital</span></figcaption></figure></div></div>
     </div>
     <!-- TODO: all gallery images are placeholders (data-film="unconfirmed") until Luis sends real film scans -->
     <div class="gallery">
