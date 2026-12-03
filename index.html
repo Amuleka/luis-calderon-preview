@@ -908,8 +908,10 @@ const waUrl = t => WHATSAPP_NUMBER
   : `https://wa.me/?text=${encodeURIComponent(t || WA_TEXT)}`;
 
 function track(event, data){
-  // Meta Pixel:  if (window.fbq) fbq('track', event === 'lead' ? 'Lead' : 'Contact', data);
-  // GA4:         if (window.gtag) gtag('event', event === 'lead' ? 'generate_lead' : 'whatsapp_click', data);
+  // WhatsApp clicks -> dataLayer 'Contact'. GTM-5R23XPNJ forwards every dataLayer event to the Meta pixel
+  // under its own name, so Meta gets a standard Contact event. Leads are counted on /gracias (generate_lead).
+  if (event !== 'contact') return;
+  (window.dataLayer = window.dataLayer || []).push(Object.assign({event: 'Contact', contact_method: 'whatsapp'}, data || {}));
 }
 
 document.querySelectorAll('.js-wa').forEach(a => {
