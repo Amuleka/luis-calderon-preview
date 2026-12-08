@@ -843,10 +843,16 @@ form.leaving{opacity:0;transform:translateY(-12px)}
             <option>Actor o talento (book, casting)</option><option>Marca personal o profesional</option><option>Prensa o editorial</option><option>Personal o regalo</option><option>Otro</option>
           </select>
         </div>
-        <input type="hidden" name="presupuesto" value="Retrato">
+        <div>
+          <label for="f-budget">Presupuesto estimado (MXN)</label>
+          <select id="f-budget" name="presupuesto" required>
+            <option value="">Selecciona un rango</option>
+            <option value="Retrato · Aún no lo sé">Aún no lo sé</option><option value="Retrato · Menos de $5,000">Menos de $5,000</option><option value="Retrato · $5,000 – $10,000">$5,000 – $10,000</option><option value="Retrato · $10,000 – $20,000">$10,000 – $20,000</option><option value="Retrato · Más de $20,000">Más de $20,000</option>
+          </select>
+        </div>
         <details class="full more"><summary>Agregar detalles <span class="opt">(opcional)</span></summary><textarea id="f-msg" name="mensaje" aria-label="Detalles" placeholder="Estilo que te gusta, referencias, tu Instagram…"></textarea></details>
         <div class="full submit-row">
-          <button class="btn" type="submit">Reservar sesión</button>
+          <button class="btn" type="submit">Cotizar sesión</button>
           <span class="fine">Tus datos solo se usan para responder tu solicitud. <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span>
         </div>
       </form>
@@ -1056,7 +1062,7 @@ window.lcCheck = function (d) {
 window.lcQuality = function (d) {
   const dom = ((d.email || '').split('@')[1] || '').toLowerCase();
   const free = /^(gmail|hotmail|outlook|live|yahoo|icloud|me|aol|protonmail|proton)\./.test(dom);
-  return {emailType: !dom ? 'sin-correo' : free ? 'personal' : 'empresa', lowBudget: d.presupuesto === 'Menos de $15,000' ? 'si' : 'no'};
+  return {emailType: !dom ? 'sin-correo' : free ? 'personal' : 'empresa', lowBudget: /Menos de \$5,000/.test(d.presupuesto || '') ? 'si' : 'no'};
 };
 
 // form (connect to GHL/CRM webhook before launch)
