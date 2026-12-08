@@ -790,18 +790,18 @@ form.leaving{opacity:0;transform:translateY(-12px)}
 <!-- 9 INVESTMENT -->
 <section class="invest" id="campana" aria-labelledby="inv-title">
   <div class="wrap">
-    <div class="sec-head" data-reveal="rule"><span class="label" id="inv-title">Inversión</span><span class="label">Precios + IVA · licencia incluida</span></div>
+    <div class="sec-head" data-reveal="rule"><span class="label" id="inv-title">Inversión</span><span class="label">Cotización a la medida · licencia incluida</span></div>
     <div class="icols" data-reveal="stagger">
       <div class="ic feat">
         <span class="tag">Más elegido</span>
         <h3 class="serif">Campaña de marca</h3>
-        <p class="price">Desde <b>$45,000 MXN</b></p>
+        <p class="price">Cotización a la medida</p>
         <ul><li>Preproducción y moodboard</li><li>1 día de producción, hasta 8 h</li><li>20 imágenes finales</li><li>Licencia 12 meses</li></ul>
         <a class="btn" href="#cotizar" data-tipo="Campaña" data-cta="inv-campana">Apartar fecha</a>
       </div>
       <div class="ic">
         <h3 class="serif">Contenido mensual</h3>
-        <p class="price">Desde <b>$28,000 MXN</b> / mes</p>
+        <p class="price">Plan mensual a la medida</p>
         <ul><li>1 día de producción al mes</li><li>30 fotos finales</li><li>6 videos verticales</li></ul>
         <a class="tlink" href="#cotizar" data-tipo="Contenido mensual" data-cta="inv-contenido">Cotizar</a>
       </div>
@@ -812,7 +812,7 @@ form.leaving{opacity:0;transform:translateY(-12px)}
         <a class="tlink" href="#cotizar" data-tipo="Retrato digital" data-cta="inv-retrato">Cotizar</a>
       </div>
     </div>
-    <p class="extras">El precio cubre mi dirección fotográfica, la producción y la licencia. <b>Locaciones, talento, styling, maquillaje y retoque se cotizan aparte</b>, según cada proyecto. Las locaciones las eliges y cubres tú; yo te oriento para elegir la mejor.</p>
+    <p class="extras">La cotización cubre mi dirección fotográfica, la producción y la licencia. <b>Locaciones, talento, styling, maquillaje y retoque se cotizan aparte</b>, según cada proyecto. Las locaciones las eliges y cubres tú; yo te oriento para elegir la mejor.</p>
     <p class="bonus2" data-bonus><b>Bono:</b> aparta tu producción de enero a marzo 2027 antes del 15 de diciembre y el video de backstage va por mi cuenta.</p>
     <p class="scarce">Solo produzco 10 campañas al mes para dar a cada marca dirección completa.</p>
   </div>
@@ -835,9 +835,7 @@ form.leaving{opacity:0;transform:translateY(-12px)}
     <div>
       <form id="leadForm" novalidate>
         <div><label for="f-name">Nombre</label><input id="f-name" name="nombre" autocomplete="name" required></div>
-        <div><label for="f-company">Marca o empresa</label><input id="f-company" name="empresa" autocomplete="organization" required></div>
         <div><label for="f-wa">WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="55 1234 5678" required></div>
-        <div><label for="f-email">Correo</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
         <fieldset class="full">
           <legend class="legend">Tipo de proyecto</legend>
           <div class="opts" role="radiogroup">
@@ -857,14 +855,7 @@ form.leaving{opacity:0;transform:translateY(-12px)}
             <option>$60,000 – $120,000</option><option>Más de $120,000</option>
           </select>
         </div>
-        <div>
-          <label for="f-date">¿Para cuándo? <span class="opt">(opcional)</span></label>
-          <select id="f-date" name="fecha">
-            <option value="">Selecciona</option>
-            <option>Lo antes posible</option><option>En 1 mes</option><option>En 2–3 meses</option><option>Solo estoy explorando</option>
-          </select>
-        </div>
-        <details class="full more"><summary>Agregar detalles <span class="opt">(opcional)</span></summary><textarea id="f-msg" name="mensaje" aria-label="Detalles del proyecto" placeholder="Producto o colección, referencias, link a tu web o Instagram…"></textarea></details>
+        <details class="full more"><summary>Agregar detalles <span class="opt">(opcional)</span></summary><textarea id="f-msg" name="mensaje" aria-label="Detalles del proyecto" placeholder="Tu marca, producto o colección, referencias, link a tu web o Instagram…"></textarea></details>
         <div class="full submit-row">
           <button class="btn" type="submit">Cotizar proyecto</button>
           <span class="fine">Tus datos solo se usan para responder tu solicitud. <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span>
@@ -1063,20 +1054,22 @@ window.lcCheck = function (d) {
     return false;
   };
   if (junk(d.nombre, 2) || (d.nombre || '').trim().split(/\s+/)[0].length < 2) return {field: 'nombre', msg: 'Escribe tu nombre real para que Luis sepa con quién habla.'};
-  if (junk(d.empresa, 2)) return {field: 'empresa', msg: 'Escribe el nombre de tu marca o empresa.'};
+  if ((d.empresa || '').trim() && junk(d.empresa, 2)) return {field: 'empresa', msg: 'Escribe el nombre de tu marca o empresa.'};
   const em = (d.email || '').trim().toLowerCase(), dom = em.split('@')[1] || '';
+  if (em) {
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)) return {field: 'email', msg: 'Revisa tu correo (ej. nombre@marca.com).'};
   const TYPO = {'gmial.com':'gmail.com','gmal.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gnail.com':'gmail.com','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.co':'hotmail.com','outlok.com':'outlook.com','yaho.com':'yahoo.com','yahoo.com.mz':'yahoo.com.mx','icloud.co':'icloud.com'};
   if (TYPO[dom]) return {field: 'email', msg: '¿Quisiste decir @' + TYPO[dom] + '? Revisa tu correo.'};
   if (/(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|dispostable|maildrop|throwaway)/.test(dom)) return {field: 'email', msg: 'Usa un correo permanente para recibir tu propuesta.'};
   if (junk(em.split('@')[0], 2)) return {field: 'email', msg: 'Revisa tu correo (ej. nombre@marca.com).'};
+  }
   if ((d.mensaje || '').trim() && junk(d.mensaje, 3)) return {field: 'mensaje', msg: 'Revisa los detalles del proyecto.'};
   return null;
 };
 window.lcQuality = function (d) {
   const dom = ((d.email || '').split('@')[1] || '').toLowerCase();
   const free = /^(gmail|hotmail|outlook|live|yahoo|icloud|me|aol|protonmail|proton)\./.test(dom);
-  return {emailType: free ? 'personal' : 'empresa', lowBudget: d.presupuesto === 'Menos de $15,000' ? 'si' : 'no'};
+  return {emailType: !dom ? 'sin-correo' : free ? 'personal' : 'empresa', lowBudget: d.presupuesto === 'Menos de $15,000' ? 'si' : 'no'};
 };
 
 // form (connect to GHL/CRM webhook before launch)
