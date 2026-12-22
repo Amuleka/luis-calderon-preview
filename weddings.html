@@ -24,392 +24,249 @@ Pending with Luis before launch:
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" type="image/webp" media="(max-width:600px)" imagesrcset="assets/weddings/hero-mobile-750.webp 750w, assets/weddings/hero-mobile-1143.webp 1143w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" media="(min-width:601px)" imagesrcset="assets/weddings/hero-desktop-1000.webp 1000w, assets/weddings/hero-desktop-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter+Tight:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
-@font-face{font-family:"Inter Tight Fallback";src:local("Arial"),local("Helvetica");ascent-override:97.85%;descent-override:24.36%;line-gap-override:0%;size-adjust:99%}
-@font-face{font-family:"Instrument Fallback";src:local("Georgia"),local("Times New Roman");ascent-override:126.3%;descent-override:39.5%;line-gap-override:0%;size-adjust:78.4%}
-:root{--bg:#F6F2EA;--ink:#141414;--body:#33312d;--muted:#75716a;--line:#ddd6c9;--deep:#141414;--accent:#8C1C1F;--sand:#D8C7AA;
-  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--sans:"Inter Tight","Inter Tight Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --pad:clamp(18px,3vw,40px);--max:1240px}
+:root{--ink:#111;--paper:#F5F0E6;--red:#C92A1B;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--m:40px;--sec:160px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--body);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:#e6e0d4}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+picture{display:block;width:100%;height:100%}
 a{color:inherit}
-[hidden]{display:none!important}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.label{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;color:var(--ink);font-optical-sizing:auto}
-h2{font-size:clamp(34px,3.7vw,54px);line-height:1.08}
-h1 em,h2 em{font-style:italic}
-h2 em{color:var(--accent)}
-.block h2 em,.offer h2 em,.book h2 em{color:inherit}
-section{padding:clamp(72px,9vw,128px) 0}
-.center{text-align:center}
-.center h2{max-width:17em;margin:14px auto 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn:hover{background:var(--accent);border-color:var(--accent)}
-.btn.line{background:transparent;color:var(--accent);border-color:var(--accent)}
-.btn.line:hover{background:var(--accent);color:#fff}
-.btn.light{background:#fff;color:var(--ink);border-color:#fff}
-.btn.light:hover{background:var(--sand);border-color:var(--sand)}
-
-.top{position:absolute;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad);color:#fff}
-.top .name{font:600 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
-.top .cta{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
-
-.hero{position:relative;padding:0;height:100svh;min-height:620px;max-height:960px;color:#fff;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;text-align:center}
-.hero picture,.hero picture img{position:absolute;inset:0}
-.hero picture img{object-position:50% 50%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.74));pointer-events:none}
-.hero .copy{position:relative;z-index:2;padding:0 var(--pad) clamp(28px,3.4vw,48px);max-width:1000px}
-.hero .copy .label{display:none}
-.hero .label{color:#fff}
-.hero h1{font-size:clamp(44px,5.4vw,80px);line-height:1.02;color:#fff;margin:14px 0 12px}
-.hero p{font-size:17px;color:#f1eee8;margin-bottom:26px}
-.hero .where{display:block;margin-top:8px;font:500 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase}
-
-.logos{padding:26px 0;background:var(--deep)}
-.logos ul{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px}
-.logos li{display:flex;align-items:center;justify-content:center;height:34px}
-.logos img{width:auto;max-width:100%;height:var(--h,28px);background:none;object-fit:contain;filter:brightness(0) invert(1);opacity:.85}
-
-.about .grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,440px);gap:clamp(32px,6vw,96px);align-items:center;justify-content:center}
-.about figure{aspect-ratio:4/5;overflow:hidden}
-.about figure img{filter:grayscale(1)}
-.about h2{margin:14px 0 18px;font-size:clamp(34px,3.2vw,46px)}
-.about p{margin-bottom:26px}
-
-.work{padding-top:0}
-.car{display:flex;gap:clamp(10px,1.2vw,16px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 var(--pad);margin-top:clamp(36px,4vw,56px)}
-.car::-webkit-scrollbar{display:none}
-.car figure{flex:none;height:clamp(360px,42vw,560px);aspect-ratio:var(--r);scroll-snap-align:center;overflow:hidden}
-.car img{object-position:50% 50%}
-.arrows{display:flex;justify-content:center;gap:28px;margin-top:22px}
-.arrows button{background:none;border:0;font:400 26px/1 var(--sans);color:var(--ink);cursor:pointer;padding:6px 12px}
-
-.over{position:relative;padding:0 var(--pad);min-height:clamp(540px,62vw,860px);display:flex;justify-content:center;align-items:flex-end;margin-bottom:70px}
-.over>picture img{object-position:50% 0}
-.over>picture,.over>picture img{position:absolute;inset:0}
-.card{position:relative;margin-bottom:-70px;background:var(--bg);max-width:640px;padding:clamp(36px,5vw,72px) clamp(24px,4vw,64px);text-align:center}
-.card h2{font-size:clamp(30px,3.2vw,46px)}
-.card p{margin:16px auto 0;max-width:26em}
-
-.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(36px,4vw,56px)}
-.box{border:1px solid var(--ink);padding:30px 18px;text-align:center}
-.box h3{font-size:clamp(20px,1.75vw,25px);line-height:1.15}
-.box p{margin-top:10px;font-size:14px;color:var(--muted)}
-
-.incl,.promise{padding-top:0}
-.duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1040px;margin:0 auto}
-.duo figure{aspect-ratio:4/5;overflow:hidden}
-.block{background:var(--accent);color:#f1eee8;padding:clamp(32px,4vw,60px);margin-left:-48px;position:relative}
-.block.r{margin-left:0;margin-right:-48px;z-index:1}
-.block h2{color:#fff;font-size:clamp(29px,2.8vw,40px)}
-.block ul{list-style:none;margin-top:22px}
-.block li{padding:11px 0;border-top:1px solid rgba(255,255,255,.3);font-size:15px}
-.block li:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
-.block li b{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#F3D9C4;margin-bottom:3px}
-
-.offer{padding:0}
-.offer .head{background:var(--ink);text-align:center;padding:clamp(64px,8vw,110px) var(--pad) clamp(56px,6vw,88px)}
-.offer h2{color:#fff;max-width:13em;margin:14px auto 0}
-.offer .label{color:var(--sand)}
-.offer .sub{margin-top:18px;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
-.offer .photo{aspect-ratio:3/2;overflow:hidden}
-.offer .photo img{object-position:50% 0}
-.gifts{background:var(--bg);max-width:720px;margin:clamp(32px,4vw,52px) auto 0;padding:clamp(28px,3.4vw,48px);text-align:center}
-.offer .gifts .label{color:var(--muted)}
-.gifts ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;margin:22px 0 30px}
-.gifts li{font:500 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.gifts li::before{content:"✓";display:block;font-size:15px;color:var(--accent);margin-bottom:6px}
-
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(36px,4vw,56px);text-align:center}
-.steps figure{aspect-ratio:4/5;overflow:hidden;margin-bottom:22px}
-.steps .n{display:block;font:italic 400 clamp(40px,3.6vw,54px)/1 var(--serif);color:var(--accent)}
-.steps h3{font-size:clamp(23px,2vw,28px);margin:8px 0 8px}
-.steps p{font-size:15px;max-width:20em;margin:0 auto}
-
-.quote{background:#ECE4D5;text-align:center}
-.quote .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.quote .track::-webkit-scrollbar{display:none}
-.quote figure{flex:0 0 100%;scroll-snap-align:center;padding:0 var(--pad)}
-.quote blockquote{font:italic 400 clamp(23px,2.4vw,34px)/1.3 var(--serif);color:var(--ink);max-width:22em;margin:18px auto 0}
-.quote figcaption{margin-top:20px;font:500 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.quote .src{margin-top:8px;font-size:13px;color:var(--muted)}
-
-.inv .grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,380px);gap:clamp(32px,6vw,96px);align-items:center;justify-content:center}
-.inv figure{aspect-ratio:4/5;overflow:hidden}
-.inv h2{margin:14px 0 14px;font-size:clamp(34px,3.2vw,46px)}
-.inv p{margin-bottom:26px;max-width:24em}
-
+h1,h2,h3,.big{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:.95}
+ul{list-style:none}
+.g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 var(--m)}
+.sec{padding:var(--sec) 0}
+.black{background:var(--ink);color:var(--paper)}
+.btn{display:inline-block;background:var(--red);color:#fff;font:500 15px/1 var(--sans);padding:19px 30px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#111}.btn.k{background:#111}.btn.k:hover{background:#000}
+.cap{font:italic 400 20px/1.2 var(--serif);margin-top:10px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;height:64px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 var(--m)}
+.wm{font:400 28px/1 var(--serif);letter-spacing:-.03em;text-decoration:none}
+.nav nav{display:flex;gap:30px;font-size:15px}.nav nav a{text-decoration:none}.nav nav a:last-child{text-decoration:underline;text-underline-offset:5px}
+/* hero */
+.hero{padding:36px 0 0}
+.hero h1{font-size:min(11vw,168px);white-space:nowrap;padding:0 var(--m)}
+.hero .line{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px var(--m) 34px}
+.hero .line p{font:400 36px/1.05 var(--serif);letter-spacing:-.02em}
+.pair{display:grid;padding:0 var(--m)}
+.hero .pair{grid-template-columns:656fr 704fr}
+.hero .pair figure:first-child{aspect-ratio:656/880}.hero .pair figure:last-child{aspect-ratio:704/880}
+figure{overflow:hidden}
+/* logos */
+.logos{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:72px var(--m)}
+.logos p{font:400 24px/1 var(--serif);white-space:nowrap}
+.logos div{display:flex;align-items:center;gap:clamp(28px,4.4vw,72px)}
+.logos img{width:auto;height:24px;object-fit:contain;filter:brightness(0)}
+/* about */
+.about{background:#FEFEFE;position:relative;padding-top:120px}
+.about .row{display:grid;grid-template-columns:1fr min(600px,42vw) 1fr;align-items:start;padding:0 var(--m)}
+.about figure{aspect-ratio:800/780}
+.about .big{font-size:min(9.7vw,140px);margin-top:calc(min(600px,42vw)*.47);position:relative;z-index:2}
+.about .l{text-align:right;margin-right:-.12em}.about .r{margin-left:-.1em}
+.about p{position:absolute;left:var(--m);bottom:56px;max-width:280px}
+/* work */
+.work{padding-bottom:var(--sec)}
+.cover{position:relative;aspect-ratio:3/2}
+.cover h2{position:absolute;left:var(--m);top:56px;font-size:min(6.1vw,88px);color:var(--paper);max-width:6.2em}
+.work .half{grid-template-columns:1fr 1fr;padding:0}
+.work .half figure{aspect-ratio:3/4}.work .half.b figure{aspect-ratio:4/5}
+.work .wide{padding:160px 0 160px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.work .wide figure{grid-column:5/13;aspect-ratio:16/10}
+.work .duo{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;padding-bottom:160px}
+.work .duo figure:first-child{grid-column:1/8;aspect-ratio:3/4}
+.work .duo figure:last-child{grid-column:9/13;aspect-ratio:3/4;margin-right:var(--m)}
+/* pose */
+.pose h2{font-size:min(8.2vw,125px);white-space:nowrap;padding:0 var(--m)}
+.pose .row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;margin-top:72px;padding-left:var(--m)}
+.pose .a{grid-column:1/4}.pose .a figure{aspect-ratio:4/5}
+.pose .b{grid-column:4/13}.pose .b figure{aspect-ratio:7/5}
+.pose .one{padding:44px var(--m) 0;font:400 28px/1.1 var(--serif)}
+/* why */
+.why .lead-in{font:400 24px/1 var(--serif);margin-bottom:44px}
+.why .big{font-size:min(8.9vw,128px)}
+.why>div{padding:0 var(--m)}
+/* included */
+.incl{background:#F2FAFC;padding:0;overflow:hidden}
+.incl .g{align-items:end}
+.incl .t{grid-column:1/7;padding:var(--sec) 0}
+.incl h2{font-size:min(6.1vw,88px);margin-bottom:48px}
+.incl li{font:400 26px/1.25 var(--serif);padding:5px 0}
+.incl figure{grid-column:7/13;aspect-ratio:3/4;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%);mask-image:linear-gradient(to right,transparent,#000 14%)}
+/* offer */
+.offer{background:var(--red);color:var(--paper)}
+.offer .pre{font:400 28px/1 var(--serif);padding:0 var(--m)}
+.offer .num{font:400 min(22vw,330px)/.86 var(--serif);letter-spacing:-.04em;padding:0 var(--m);margin:30px 0 56px -.04em}
+.offer .t{grid-column:1/7;align-self:start}
+.offer .t p{font:400 30px/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:22px}
+.offer .left{font:500 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:block;margin:34px 0 26px}
+.offer figure{grid-column:9/13;aspect-ratio:1142/1600}
+/* steps */
+.steps .g{row-gap:72px}
+.steps div div h3{font-size:min(5.6vw,80px);margin-bottom:14px;white-space:nowrap}
+.steps .s1{grid-column:1/13}.steps .s2{grid-column:4/13}.steps .s3{grid-column:7/13}
+/* promise */
+.promise figure{aspect-ratio:3/2}
+.promise .t{padding:120px var(--m) var(--sec)}
+.promise h2{font-size:min(6.7vw,96px);max-width:11.5em}
+.promise .two{display:flex;gap:64px;margin-top:56px;font:400 24px/1.1 var(--serif)}
+/* faq */
 .faq{padding-top:0}
-.faq .list{max-width:760px;margin:clamp(28px,3vw,44px) auto 0;text-align:left}
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;font:400 clamp(19px,1.6vw,23px)/1.25 var(--serif);color:var(--ink)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 20px/1 var(--sans);color:var(--muted)}
+.faq h2{grid-column:1/5;font-size:64px}
+.faq .q{grid-column:6/13}
+.faq details{border-top:1px solid rgba(17,17,17,.25)}.faq details:last-child{border-bottom:1px solid rgba(17,17,17,.25)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:400 28px/1.1 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-family:var(--sans);font-size:20px}
 .faq details[open] summary::after{content:"–"}
-.faq details p{padding:0 0 22px;max-width:36em}
-
-.book{background:var(--deep);color:#f1eee8}
-.book .label{color:var(--sand)}
-.book h2{color:#fff}
-.book .intro{margin:14px auto 0;max-width:26em}
-form.lead{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px;max-width:760px;margin:clamp(36px,4vw,56px) auto 0;text-align:left}
-.full{grid-column:1 / -1}
-label{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
-.opt{text-transform:none;letter-spacing:0;font-weight:400}
-input,select,textarea{width:100%;min-height:46px;border:0;border-bottom:1px solid rgba(255,255,255,.5);background:transparent;font:400 17px/1.3 var(--sans);color:#fff;padding:10px 0;border-radius:0;appearance:none;-webkit-appearance:none;color-scheme:dark}
+.faq details p{padding:0 0 26px;max-width:34em}
+/* quotes */
+.quotes{padding-top:0}
+.quotes blockquote{font:italic 400 32px/1.12 var(--serif)}
+.quotes .q1{grid-column:1/11;margin-bottom:88px}.quotes .q1 blockquote{font-size:min(5.6vw,80px);line-height:1;letter-spacing:-.02em}
+.quotes .q2{grid-column:5/9}.quotes .q3{grid-column:9/13}
+.quotes figcaption{font-size:15px;margin-top:16px}
+.quotes .note{grid-column:1/5;grid-row:2;align-self:end;font-size:15px;color:#5d584f}
+/* form */
+.book .l{grid-column:1/6}.book .r{grid-column:7/13}
+.book h2{font-size:min(6.7vw,96px);margin-bottom:22px}
+.book figure{aspect-ratio:4/5;margin-top:56px;max-width:420px}
+form.lead{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px}
+form.lead .full{grid-column:1/-1}
+label{display:block;font:500 13px/1.3 var(--sans);margin-bottom:4px}
+.opt{font-weight:400;opacity:.7}
+input,select,textarea{width:100%;min-height:46px;border:0;border-bottom:1px solid rgba(245,240,230,.55);background:transparent;font:400 18px/1.3 var(--sans);color:var(--paper);padding:10px 0;border-radius:0;appearance:none;-webkit-appearance:none;color-scheme:dark}
 select option{color:#111}
-select{background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 10px) 21px,calc(100% - 5px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+select{background-image:linear-gradient(45deg,transparent 50%,#F5F0E6 50%),linear-gradient(135deg,#F5F0E6 50%,transparent 50%);background-position:calc(100% - 10px) 21px,calc(100% - 5px) 21px;background-size:5px 5px;background-repeat:no-repeat}
 textarea{min-height:76px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-bottom:2px solid #fff}
-.err{border-bottom-color:#ff9d8f!important}
-.nodate{display:flex;align-items:center;gap:10px;margin-top:12px}
-.nodate input{width:16px;height:16px;min-height:0;padding:0;flex:none;appearance:auto;-webkit-appearance:checkbox;accent-color:#D8C7AA}
-.nodate label{margin:0;font:400 15px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:#f1eee8;cursor:pointer}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-bottom:2px solid var(--red)}
+.err{border-bottom-color:#ff8d7d!important}
+.nodate{display:flex;align-items:center;gap:8px;margin-top:10px}.nodate label{margin:0;font-weight:400;font-size:14px}
+.nodate input{width:16px;height:16px;min-height:0;padding:0;flex:none;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--red)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
-.submit-row .btn{background:#fff;color:var(--ink);border-color:#fff}
-.submit-row .btn:hover{background:var(--sand);border-color:var(--sand)}
-.fine{font-size:13px;color:#b5b0a6}
-.msg{color:#ff9d8f;font-size:14px}
-
-footer{padding:28px 0 40px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer .name{font:600 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
-footer nav{display:flex;flex-wrap:wrap;gap:24px;font-size:14px}
-footer a{text-decoration:none}
-footer .tacredit{width:100%;font-size:12px;color:var(--muted)}
-footer .tacredit a{border-bottom:1px solid currentColor}
-
-@media (max-width:900px){
-  .boxes{grid-template-columns:1fr 1fr}
-  .logos ul{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-  .logos img{height:calc(var(--h,28px) * .6)}
-}
-@media (max-width:600px){
-  .top .cta{display:none}
-  .hero{min-height:560px;height:92svh}
-  .hero picture img{object-position:50% 0}
-  .hero h1{font-size:44px}
-  .hero::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 20%,rgba(0,0,0,.1) 40%,rgba(0,0,0,.82) 68%,rgba(0,0,0,.9))}
-  .hero h1 em{display:block}
-  .hero .copy .label{display:block}
-  .hero .copy{padding-bottom:40px}
-  .steps figure{max-width:280px;margin:0 auto 20px}
-  .offer .photo{aspect-ratio:4/3}
-  .over{min-height:560px}
-  .over>picture img{object-position:62% 0}
-  h2{font-size:33px}
-  .about .grid,.inv .grid,.duo{grid-template-columns:1fr}
-  .block,.block.r{margin:-40px 16px 0}
-  .duo .block.r{order:2}
-  .car figure{height:380px}
-  .box{padding:24px 12px}
-  .steps{grid-template-columns:1fr;gap:36px}
-  .gifts ul{gap:22px 12px}
+.submit-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.fine{font-size:13px;color:#b5b0a6}.msg{color:#ff8d7d;font-size:15px}
+/* footer */
+footer{padding:56px 0 20px;overflow:hidden}
+footer nav{display:flex;gap:30px;flex-wrap:wrap;font-size:15px;padding:0 var(--m)}footer nav a{text-decoration:none}
+footer .giant{font:400 16vw/1.02 var(--serif);letter-spacing:-.03em;white-space:nowrap;padding:28px var(--m) 0;display:block}
+@media (max-width:760px){
+  :root{--m:20px;--sec:88px}
+  .g{column-gap:12px}
+  .wm{font-size:24px}.nav nav a:not(:last-child){display:none}
+  .hero{padding-top:20px}.hero h1{font-size:64px;white-space:normal}
+  .hero .line{flex-direction:column;align-items:flex-start;padding:18px var(--m) 26px}.hero .line p{font-size:26px}
+  .hero .pair{padding:0;grid-template-columns:1fr 1fr}.hero .pair figure:first-child,.hero .pair figure:last-child{aspect-ratio:3/4}
+  .logos{flex-direction:column;align-items:flex-start;gap:26px;padding:56px var(--m)}
+  .logos div{flex-wrap:wrap;gap:22px 30px}.logos img{height:19px}
+  .about{padding-top:72px}.about .row{display:flex;flex-wrap:wrap;padding:0}.about figure{order:3;width:100%;margin-top:18px}
+  .about .big{font-size:72px;margin:0;padding-left:var(--m)}.about .big.r{padding-left:.22em}.about .l,.about .r{margin:0;text-align:left}
+  .about p{position:static;padding:18px var(--m) 30px;max-width:none}
+  .about figure{aspect-ratio:800/780}
+  .cover{aspect-ratio:auto}.cover h2{position:static;font-size:48px;padding:72px var(--m) 28px;max-width:none}
+  .cover figure{aspect-ratio:4/5}.cover img{object-position:58% 0}
+  .work .wide{padding:88px 0;display:block}.work .wide figure{aspect-ratio:16/10}
+  .work .duo{display:block;padding-bottom:88px}.work .duo figure:last-child{margin:12px 0 0;aspect-ratio:3/4}
+  .pose h2{font-size:56px;white-space:normal}
+  .pose .row{display:block;padding:0;margin-top:36px}.pose .b .cap{padding:0 var(--m)}
+  .pose .a{width:45%;padding:28px 0 0 var(--m)}
+  .pose .one{font-size:24px;padding-top:28px}
+  .why .big{font-size:44px}.why .lead-in{font-size:20px;margin-bottom:26px}
+  .incl .g{display:block;padding:0}.incl .t{padding:var(--sec) var(--m) 40px}.incl h2{font-size:56px;margin-bottom:30px}.incl li{font-size:22px}
+  .incl figure{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%);mask-image:linear-gradient(to bottom,transparent,#000 10%)}
+  .offer .num{font-size:148px;margin-bottom:36px}.offer .pre{font-size:24px}
+  .offer .g{display:block}.offer .t p{font-size:24px}.offer figure{margin-top:48px}
+  .steps .g{display:block}.steps div div{margin-bottom:44px}.steps div div h3{font-size:48px}
+  .steps .s2{padding-left:24px}.steps .s3{padding-left:48px;margin-bottom:0}
+  .promise .t{padding-top:64px}.promise h2{font-size:48px}.promise .two{flex-direction:column;gap:12px;margin-top:36px;font-size:22px}
+  .faq .g,.quotes .g,.book .g{display:block}.faq h2{font-size:48px;margin-bottom:30px}.faq summary{font-size:22px;padding:20px 0}
+  .quotes .q1{margin-bottom:48px}.quotes .q1 blockquote{font-size:44px}.quotes blockquote{font-size:28px}.quotes .q2{margin-bottom:36px}.quotes .note{margin-top:40px}
+  .book h2{font-size:56px}.book .l figure{display:none}.book .r{margin-top:40px}.book .m{display:block!important;margin-top:56px}
   form.lead{grid-template-columns:1fr}
-  .submit-row .btn,.about .btn,.inv .btn{width:100%}
+  footer .giant{font-size:15.5vw}
 }
+.book .m{display:none}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="name" href="#top">Luis Calderón</a>
-  <a class="cta" href="#inquire">Check your date</a>
-</header>
+<header class="nav"><a class="wm" href="#top">Luis Calderón</a><nav aria-label="Main"><a href="#work">Work</a><a href="#offer">Offer</a><a href="#faq">Questions</a><a href="#book">Check your date</a></nav></header>
 <main id="top">
-<section class="hero" aria-label="Introduction">
-  <picture>
-    <source media="(max-width:600px)" type="image/webp" srcset="assets/weddings/hero-mobile-750.webp 750w, assets/weddings/hero-mobile-1143.webp 1143w" sizes="100vw">
-    <source media="(max-width:600px)" srcset="assets/weddings/hero-mobile-750.jpg 750w, assets/weddings/hero-mobile-1143.jpg 1143w" sizes="100vw">
-    <source type="image/webp" srcset="assets/weddings/hero-desktop-1000.webp 1000w, assets/weddings/hero-desktop-1600.webp 1600w" sizes="100vw">
-    <img src="assets/weddings/hero-desktop-1600.jpg" width="1600" height="1000" fetchpriority="high" decoding="async" alt="A groom carries his bride's veil as they walk through Mexico City">
-  </picture>
-  <div class="copy">
-    <span class="label">Editorial wedding photography</span>
-    <h1>Getting married <em>in Mexico?</em></h1>
-    <p>Your photographer is already here. <span class="where">Based in Mexico City · San Miguel de Allende, Oaxaca and across Mexico.</span></p>
-    <a class="btn light" href="#inquire">Check your date</a>
+<section class="hero">
+  <h1>Getting married in Mexico?</h1>
+  <div class="line"><p>Your photographer is already here.</p><a class="btn" href="#book">Check your date</a></div>
+  <div class="pair">
+    <figure><picture><source type="image/webp" srcset="assets/portfolio/rayas-800.webp 800w" sizes="(max-width:760px) 50vw, 48vw"><img src="assets/portfolio/rayas-800.jpg" alt="Fashion photograph of a woman in red and white stripes, her coat flying" fetchpriority="high" decoding="async"></picture></figure>
+    <figure><picture><source type="image/webp" srcset="assets/weddings/hero-mobile-750.webp 750w, assets/weddings/hero-mobile-1143.webp 1143w" sizes="(max-width:760px) 50vw, 52vw"><img src="assets/weddings/hero-mobile-1143.jpg" alt="Bride and groom in Mexico City, her veil flying" fetchpriority="high" decoding="async"></picture></figure>
   </div>
 </section>
-
-<section class="logos" aria-label="Editorial and campaign clients">
-  <div class="wrap"><ul>
-    <li><img src="assets/logos/amazon.svg" width="86" height="26" alt="Amazon" style="--h:24px"></li>
-    <li><img src="assets/logos/forbes-mexico.svg" width="106" height="32" alt="Forbes México" style="--h:30px"></li>
-    <li><img src="assets/logos/gatorade.svg" width="148" height="30" alt="Gatorade" style="--h:26px"></li>
-    <li><img src="assets/logos/jose-cuervo.svg" width="80" height="34" alt="José Cuervo" style="--h:32px"></li>
-    <li><img src="assets/logos/fruit-of-the-loom.svg" width="171" height="22" alt="Fruit of the Loom" style="--h:20px"></li>
-  </ul></div>
-</section>
-
+<section class="logos" aria-label="Clients"><p>Covers and campaigns for</p><div><img src="assets/logos/amazon.svg" alt="Amazon" loading="lazy"><img src="assets/logos/forbes-mexico.svg" alt="Forbes México" loading="lazy"><img src="assets/logos/gatorade.svg" alt="Gatorade" loading="lazy"><img src="assets/logos/jose-cuervo.svg" alt="José Cuervo" loading="lazy"><img src="assets/logos/fruit-of-the-loom.svg" alt="Fruit of the Loom" loading="lazy"></div></section>
 <section class="about" id="about">
-  <div class="wrap grid">
-    <figure><img loading="lazy" decoding="async" width="800" height="1000" src="assets/luis-calderon-800.jpg" srcset="assets/luis-calderon-480.webp 480w, assets/luis-calderon-800.webp 800w" sizes="(max-width:600px) 100vw, 420px" alt="Luis Calderón, photographer"></figure>
-    <div>
-      <span class="label">Meet your photographer</span>
-      <h2>I'm <em>Luis Calderón.</em></h2>
-      <p>I photograph magazine covers and campaigns in Mexico City. Now I'm bringing that eye to a few weddings.</p>
-      <a class="btn line" href="#inquire">Tell me about your day</a>
-    </div>
+  <div class="row"><span class="big l">Luis</span><figure><picture><source type="image/webp" srcset="assets/luis-calderon-480.webp 480w, assets/luis-calderon-640.webp 640w, assets/luis-calderon-800.webp 800w" sizes="(max-width:760px) 100vw, 600px"><img src="assets/luis-calderon-800.jpg" alt="Luis Calderón, photographer" loading="lazy" decoding="async"></picture></figure><span class="big r">Calderón</span></div>
+  <p>I photograph magazine covers and campaigns in Mexico City. Now I bring that eye to a few weddings.</p>
+</section>
+<section class="work black" id="work">
+  <div class="cover"><h2>Covers, campaigns and now, weddings.</h2><figure><picture><source type="image/webp" srcset="assets/hero/hero-desktop-layun-1000.webp 1000w, assets/hero/hero-desktop-layun-1500.webp 1500w, assets/hero/hero-desktop-layun-2000.webp 2000w" sizes="100vw"><img src="assets/hero/hero-desktop-layun-2000.jpg" alt="Portrait of a man in a blue suit by a blue wall, the city behind him" loading="lazy" decoding="async"></picture></figure></div>
+  <div class="pair half"><figure><picture><source type="image/webp" srcset="assets/portfolio/sebastian-zurita-800.webp 800w, assets/portfolio/sebastian-zurita-1200.webp 1200w" sizes="50vw"><img src="assets/portfolio/sebastian-zurita-1200.jpg" alt="Portrait of a man against a yellow backdrop" loading="lazy" decoding="async"></picture></figure><figure><picture><source type="image/webp" srcset="assets/portfolio/terraza-800.webp 800w, assets/portfolio/terraza-1200.webp 1200w, assets/portfolio/terraza-1600.webp 1600w" sizes="50vw"><img src="assets/portfolio/terraza-1600.jpg" alt="Fashion photograph of a woman in a white suit on a terrace" loading="lazy" decoding="async"></picture></figure></div>
+  <div class="wide"><figure><picture><source type="image/webp" srcset="assets/weddings/hero-desktop-1000.webp 1000w, assets/weddings/hero-desktop-1600.webp 1600w" sizes="(max-width:760px) 100vw, 66vw"><img src="assets/weddings/hero-desktop-1600.jpg" alt="Bride and groom walking, her veil trailing behind" loading="lazy" decoding="async"></picture></figure></div>
+  <div class="duo"><figure><picture><source type="image/webp" srcset="assets/portfolio/bigote-800.webp 800w, assets/portfolio/bigote-1200.webp 1200w" sizes="(max-width:760px) 100vw, 58vw"><img src="assets/portfolio/bigote-1200.jpg" alt="Portrait of a man seated against a painted backdrop" loading="lazy" decoding="async"></picture></figure><figure><picture><source type="image/webp" srcset="assets/film/portrait-0030-480.webp 480w, assets/film/portrait-0030-800.webp 800w, assets/film/portrait-0030-1200.webp 1200w" sizes="(max-width:760px) 100vw, 30vw"><img src="assets/film/portrait-0030-800.jpg" alt="Color portrait of a woman against a pale backdrop" loading="lazy" decoding="async"></picture></figure></div>
+  <div class="pair half b"><figure><picture><source type="image/webp" srcset="assets/portfolio/hermanos-800.webp 800w, assets/portfolio/hermanos-1200.webp 1200w" sizes="50vw"><img src="assets/portfolio/hermanos-1200.jpg" alt="Portrait of two men in dark jackets" loading="lazy" decoding="async"></picture></figure><figure><picture><source type="image/webp" srcset="assets/portfolio/eugenia-color-800.webp 800w, assets/portfolio/eugenia-color-1200.webp 1200w" sizes="50vw"><img src="assets/portfolio/eugenia-color-1200.jpg" alt="Fashion portrait of a woman in pale blue" loading="lazy" decoding="async"></picture></figure></div>
+</section>
+<section class="pose sec">
+  <h2>You don't need to know how to pose.</h2>
+  <div class="row">
+    <div class="a"><figure><picture><source type="image/webp" srcset="assets/bts/escalera-bw-600.webp 600w" sizes="(max-width:760px) 45vw, 22vw"><img src="assets/bts/escalera-bw-600.jpg" alt="Luis directing on set" loading="lazy" decoding="async"></picture></figure><p class="cap">The set.</p></div>
+    <div class="b"><figure><picture><source type="image/webp" srcset="assets/weddings/joy-800.webp 800w, assets/weddings/joy-1600.webp 1600w" sizes="(max-width:760px) 100vw, 72vw"><img src="assets/weddings/joy-1600.jpg" alt="Bride and groom laughing together" loading="lazy" decoding="async"></picture></figure><p class="cap">The wedding.</p></div>
+  </div>
+  <p class="one">Luis directs you. You just show up.</p>
+</section>
+<section class="why black sec"><div>
+  <p class="lead-in">He already lives here.</p>
+  <p class="big">No flights.<br>No hotel.<br>No work permit.<br>He knows the light.<br>He speaks the language.</p>
+</div></section>
+<section class="incl">
+  <div class="g">
+    <div class="t"><h2>Everything is included.</h2><ul><li>Luis in person, all day</li><li>A second photographer</li><li>A directed portrait session</li><li>First look within 72 hours</li><li>Full gallery, color and black and white</li><li>No travel fees in Mexico City</li></ul></div>
+    <figure><picture><source type="image/webp" srcset="assets/portfolio/estampado-800.webp 800w, assets/portfolio/estampado-1200.webp 1200w" sizes="(max-width:760px) 100vw, 50vw"><img src="assets/portfolio/estampado-1200.jpg" alt="Fashion photograph of a woman in a printed dress" loading="lazy" decoding="async"></picture></figure>
   </div>
 </section>
-
-<section class="work" id="work">
-  <div class="wrap center">
-    <span class="label">The portfolio</span>
-    <h2>Covers, campaigns <em>&amp; now,&nbsp;weddings.</em></h2>
-  </div>
-  <div class="car" id="car" tabindex="0" aria-label="Portfolio">
-      <figure style="--r:0.746"><img loading="lazy" decoding="async" width="800" height="1073" src="assets/portfolio/rayas-800.jpg" srcset="assets/portfolio/rayas-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Fashion photograph of a woman in red and white stripes"></figure>
-      <figure style="--r:0.713"><img loading="lazy" decoding="async" width="640" height="897" src="assets/weddings/veil-640.jpg" srcset="assets/weddings/veil-640.webp 640w" sizes="(max-width:600px) 78vw, 30vw" alt="Bride in a long veil holding her bouquet"></figure>
-      <figure style="--r:0.667"><img loading="lazy" decoding="async" width="800" height="1199" src="assets/portfolio/sebastian-zurita-800.jpg" srcset="assets/portfolio/sebastian-zurita-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Portrait of a man against a yellow backdrop"></figure>
-      <figure style="--r:1.250"><img loading="lazy" decoding="async" width="800" height="640" src="assets/portfolio/tony-dalton-800.jpg" srcset="assets/portfolio/tony-dalton-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Portrait of a man against a blue painted backdrop"></figure>
-      <figure style="--r:1.401"><img loading="lazy" decoding="async" width="800" height="571" src="assets/weddings/smile-800.jpg" srcset="assets/weddings/smile-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Bride smiling under her veil"></figure>
-      <figure style="--r:0.750"><img loading="lazy" decoding="async" width="800" height="1067" src="assets/portfolio/estampado-800.jpg" srcset="assets/portfolio/estampado-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Fashion photograph of a woman in a printed dress"></figure>
-      <figure style="--r:0.750"><img loading="lazy" decoding="async" width="800" height="1067" src="assets/portfolio/hermanos-800.jpg" srcset="assets/portfolio/hermanos-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Portrait of two men in dark jackets"></figure>
-      <figure style="--r:0.668"><img loading="lazy" decoding="async" width="800" height="1198" src="assets/film/portrait-0030-800.jpg" srcset="assets/film/portrait-0030-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Color portrait of a woman against a pale backdrop"></figure>
-      <figure style="--r:0.800"><img loading="lazy" decoding="async" width="800" height="1000" src="assets/portfolio/pablo-cruz-800.jpg" srcset="assets/portfolio/pablo-cruz-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Portrait of a man in a grey suit"></figure>
-      <figure style="--r:0.667"><img loading="lazy" decoding="async" width="800" height="1200" src="assets/portfolio/diego-alfaro-800.jpg" srcset="assets/portfolio/diego-alfaro-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Portrait of a man by a window"></figure>
-  </div>
-  <div class="arrows"><button type="button" id="prev" aria-label="Previous photographs">←</button><button type="button" id="next" aria-label="More photographs">→</button></div>
-</section>
-
-<section class="over">
-  <picture><source type="image/webp" srcset="assets/weddings/joy-800.webp 800w, assets/weddings/joy-1600.webp 1600w" sizes="100vw"><img loading="lazy" decoding="async" src="assets/weddings/joy-1600.jpg" width="1600" height="1142" alt="Bride and groom laughing as they walk down a tree-lined street"></picture>
-  <div class="card">
-    <h2>You don't need to know <em>how to pose.</em></h2>
-    <p>Luis directs you like a cover shoot. You just show up.</p>
+<section class="offer sec" id="offer">
+  <p class="pre">Founding rate from</p>
+  <p class="num">$3,000</p>
+  <div class="g">
+    <div class="t"><p>For the first three couples. The Founding Collection is on Luis.</p><p>A welcome portrait session, a portrait on real film, a signed print ready to frame, and directed family portraits.</p><span class="left"><span id="left">3</span> of 3 dates open</span><a class="btn k" href="#book">Check your date</a></div>
+    <figure><picture><source type="image/webp" srcset="assets/weddings/veil-640.webp 640w, assets/weddings/veil-1142.webp 1142w" sizes="(max-width:760px) 100vw, 30vw"><img src="assets/weddings/veil-1142.jpg" alt="Bride in a long veil holding her bouquet" loading="lazy" decoding="async"></picture></figure>
   </div>
 </section>
-
-<section class="why" id="why">
-  <div class="wrap center">
-    <span class="label">Why a photographer who lives here</span>
-    <h2>Already in Mexico. <em>Nothing to fly&nbsp;in.</em></h2>
-    <div class="boxes">
-      <div class="box"><h3>No flights, no hotel</h3><p>That money stays in your budget.</p></div>
-      <div class="box"><h3>No work permit</h3><p>He lives and works here.</p></div>
-      <div class="box"><h3>He knows the light</h3><p>Your portraits are planned around it.</p></div>
-      <div class="box"><h3>He speaks the language</h3><p>And solves things on the spot.</p></div>
-    </div>
-  </div>
+<section class="steps sec"><div class="g">
+  <div class="s1"><h3>Send your date.</h3><p>A reply by email within one business day.</p></div>
+  <div class="s2"><h3>Reserve it.</h3><p>Your agreement in English. A retainer holds the&nbsp;date.</p></div>
+  <div class="s3"><h3>Arrive and enjoy.</h3><p>Your plan is ready before you land.</p></div>
+</div></section>
+<section class="promise">
+  <figure><picture><source type="image/webp" srcset="assets/hero/hero-desktop-eugenia-1000.webp 1000w, assets/hero/hero-desktop-eugenia-1500.webp 1500w, assets/hero/hero-desktop-eugenia-2000.webp 2000w" sizes="100vw"><img src="assets/hero/hero-desktop-eugenia-2000.jpg" alt="Black and white portrait of a woman resting against a stone wall" loading="lazy" decoding="async"></picture></figure>
+  <div class="t"><h2>Love your couple portraits, or Luis shoots them again before you fly home. Free.</h2><div class="two"><p>Everything in writing.</p><p>One price.</p></div></div>
 </section>
-
-<section class="incl" id="included">
-  <div class="wrap duo">
-    <figure><img loading="lazy" decoding="async" width="800" height="1000" src="assets/portfolio/terraza-800.jpg" srcset="assets/portfolio/terraza-800.webp 800w, assets/portfolio/terraza-1200.webp 1200w" sizes="(max-width:600px) 100vw, 520px" alt="Woman in a white suit on a terrace above the hills"></figure>
-    <div class="block">
-      <h2>Everything <em>is included.</em></h2>
-      <ul>
-        <li>Luis in person, all day</li>
-        <li>A second photographer</li>
-        <li>A directed portrait session</li>
-        <li>First look within 72 hours</li>
-        <li>Full gallery, color and black and white</li>
-        <li>No travel fees in Mexico City</li>
-      </ul>
-    </div>
+<section class="faq sec" id="faq"><div class="g">
+  <h2>Before you ask.</h2>
+  <div class="q">
+    <details><summary>Where do you photograph weddings?</summary><p>Mexico City and central Mexico: San Miguel de Allende, Valle de Bravo, Puebla and Querétaro. Other places, just ask.</p></details>
+    <details><summary>Are there travel costs?</summary><p>Not in Mexico City. Outside the city, any travel is in your quote before you book.</p></details>
+    <details><summary>How does booking work from the United States?</summary><p>Everything is online and in English: your inquiry, your agreement and your retainer.</p></details>
+    <details><summary>Can we see a full wedding?</summary><p>Luis is opening his calendar to a small number of weddings for the first time, after more than 15 years directing editorial and campaign shoots. To build his wedding portfolio, the first three couples receive the founding rate and the Founding Collection.</p></details>
   </div>
-</section>
-
-<section class="offer" id="offer">
-  <div class="head">
-    <span class="label">For the first three couples</span>
-    <h2>Book a founding date. <em>The Founding Collection is on Luis.</em></h2>
-    <p class="sub"><span id="left">3 of 3</span> dates open</p>
-    <div class="gifts">
-      <span class="label">Every founding couple receives</span>
-      <ul>
-        <li>Welcome portrait session</li>
-        <li>A portrait on real film</li>
-        <li>Signed print, ready to frame</li>
-        <li>Directed family portraits</li>
-      </ul>
-      <a class="btn" href="#inquire">Check your date</a>
-    </div>
-  </div>
-  <figure class="photo"><img loading="lazy" decoding="async" src="assets/hero/hero-desktop-layun-1500.jpg" srcset="assets/hero/hero-desktop-layun-1000.webp 1000w, assets/hero/hero-desktop-layun-1500.webp 1500w, assets/hero/hero-desktop-layun-2000.webp 2000w" sizes="100vw" width="1500" height="1000" alt="Portrait of a man in a blue suit against a blue wall, the city skyline behind him"></figure>
-</section>
-
-<section class="how">
-  <div class="wrap center">
-    <span class="label">How it unfolds</span>
-    <h2>Three <em>simple steps.</em></h2>
-    <div class="steps">
-      <div><figure><img loading="lazy" decoding="async" width="800" height="1066" src="assets/portfolio/moda-hombre-800.jpg" srcset="assets/portfolio/moda-hombre-800.webp 800w" sizes="(max-width:600px) 100vw, 30vw" alt="Fashion photograph of a young man crouching"></figure><span class="n">01</span><h3>Send your date</h3><p>A reply by email within one business day.</p></div>
-      <div><figure><img loading="lazy" decoding="async" width="800" height="1000" src="assets/portfolio/mabel-800.jpg" srcset="assets/portfolio/mabel-800.webp 800w" sizes="(max-width:600px) 100vw, 30vw" alt="Black and white portrait of a woman in a white shirt"></figure><span class="n">02</span><h3>Reserve it</h3><p>Your agreement in English. A retainer holds the&nbsp;date.</p></div>
-      <div><figure><img loading="lazy" decoding="async" width="640" height="897" src="assets/weddings/silhouette-640.jpg" srcset="assets/weddings/silhouette-640.webp 640w, assets/weddings/silhouette-1142.webp 1142w" sizes="(max-width:600px) 100vw, 30vw" alt="Bride in silhouette against the Mexico City sky"></figure><span class="n">03</span><h3>Arrive and enjoy</h3><p>Your plan is ready before you land.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="promise" id="promise">
-  <div class="wrap duo">
-    <div class="block r">
-      <h2>Luis's <em>promise.</em></h2>
-      <ul>
-        <li><b>Love your portraits</b> Or Luis repeats your couple portrait session before you fly home, free.</li>
-        <li><b>Everything in writing</b> Date, coverage, price and delivery, before you pay.</li>
-        <li><b>One price</b> The quote you accept is what you pay.</li>
-      </ul>
-    </div>
-    <figure><img loading="lazy" decoding="async" width="640" height="800" src="assets/weddings/eyes-640.jpg" srcset="assets/weddings/eyes-640.webp 640w, assets/weddings/eyes-1280.webp 1280w" sizes="(max-width:600px) 100vw, 520px" alt="Bride and groom looking straight at the camera"></figure>
-  </div>
-</section>
-
-<section class="quote" aria-label="What clients say">
-  <span class="label">In their words</span>
-  <div class="track" id="qt">
-    <figure><blockquote>“I love the confidence he gives you in front of the camera.”</blockquote><figcaption>Leti Santos · Public figure</figcaption></figure>
-    <figure><blockquote>“His work is impeccable, with an excellent command of light.”</blockquote><figcaption>José Carlos Muñoz · Image designer</figcaption></figure>
-    <figure><blockquote>“More than 15 years working with Luis. Excellent from start to finish.”</blockquote><figcaption>Karla Gil · Producer</figcaption></figure>
-  </div>
-  <div class="arrows"><button type="button" id="qp" aria-label="Previous quote">←</button><button type="button" id="qn" aria-label="Next quote">→</button></div>
-  <p class="src">Editorial and campaign clients. Translated from Spanish.</p>
-</section>
-
-<section class="inv" id="investment">
-  <div class="wrap grid">
-    <div>
-      <span class="label">The investment</span>
-      <h2>Founding rate <em>from $3,000.</em></h2>
-      <p>For the first three weddings in Mexico City. After that, the rate goes up.</p>
-      <a class="btn" href="#inquire">Check your date</a>
-    </div>
-    <figure><img loading="lazy" decoding="async" width="800" height="1000" src="assets/portfolio/eugenia-color-800.jpg" srcset="assets/portfolio/eugenia-color-800.webp 800w, assets/portfolio/eugenia-color-1200.webp 1200w" sizes="(max-width:600px) 100vw, 380px" alt="Fashion portrait of a woman in pale blue"></figure>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap center">
-    <span class="label">Questions</span>
-    <h2>Before <em>you ask.</em></h2>
-    <div class="list">
-      <details><summary>Where do you photograph weddings?</summary><p>Mexico City and central Mexico: San Miguel de Allende, Valle de Bravo, Puebla and Querétaro. Other places, just ask.</p></details>
-      <details><summary>Are there travel costs?</summary><p>Not in Mexico City. Outside the city, any travel is in your quote before you book.</p></details>
-      <details><summary>How does booking work from the United States?</summary><p>Everything is online and in English: your inquiry, your agreement and your retainer.</p></details>
-      <details><summary>Can we see a full wedding?</summary><p>Luis is opening his calendar to a small number of weddings for the first time, after more than 15 years directing editorial and campaign shoots. To build his wedding portfolio, the first three couples receive the founding rate and the Founding Collection.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="book" id="inquire">
-  <div class="wrap center">
-    <span class="label">Check your date</span>
-    <h2>Tell Luis <em>about your&nbsp;day.</em></h2>
-    <p class="intro">You'll get a reply by email within one business day.</p>
-    <form class="lead" id="leadForm" novalidate>
+</div></section>
+<section class="quotes sec"><div class="g">
+  <figure class="q1"><blockquote>“I love the confidence he gives you in front of the camera.”</blockquote><figcaption>Leti Santos · Public figure</figcaption></figure>
+  <p class="note">Editorial and campaign clients. Translated from Spanish.</p>
+  <figure class="q2"><blockquote>“His work is impeccable, with an excellent command of light.”</blockquote><figcaption>José Carlos Muñoz · Image designer</figcaption></figure>
+  <figure class="q3"><blockquote>“More than 15 years working with Luis. Excellent from start to finish.”</blockquote><figcaption>Karla Gil · Producer</figcaption></figure>
+</div></section>
+<section class="book black sec" id="book"><div class="g">
+  <div class="l"><h2>When is the day?</h2><p>You'll get a reply by email within one business day.</p><figure><picture><source type="image/webp" srcset="assets/weddings/eyes-640.webp 640w, assets/weddings/eyes-1280.webp 1280w" sizes="(max-width:760px) 100vw, 420px"><img src="assets/weddings/eyes-1280.jpg" alt="Bride and groom, close portrait" loading="lazy" decoding="async"></picture></figure></div>
+  <div class="r"><form class="lead" id="leadForm" novalidate>
+      <div><label for="date">Wedding date</label><input id="date" name="date" type="date"><span class="nodate"><input id="nodate" name="nodate" type="checkbox" value="yes"><label for="nodate">We don't have a date yet</label></span></div>
       <div><label for="names">Your names</label><input id="names" name="names" autocomplete="name" required></div>
       <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-      <div><label for="date">Wedding date</label><input id="date" name="date" type="date"><span class="nodate"><input id="nodate" name="nodate" type="checkbox" value="yes"><label for="nodate">We don't have a date yet</label></span></div>
       <div><label for="city">Where in Mexico</label>
         <select id="city" name="city" required>
           <option value="">Choose a place</option>
@@ -431,28 +288,21 @@ footer .tacredit a{border-bottom:1px solid currentColor}
         <span class="fine">No spam. Luis only uses this to answer you.</span>
       </div>
       <p class="full msg" id="msg" role="alert" hidden></p>
-    </form>
-  </div>
-</section>
+    </form></div>
+  <figure class="m"><picture><source type="image/webp" srcset="assets/weddings/eyes-640.webp 640w, assets/weddings/eyes-1280.webp 1280w" sizes="100vw"><img src="assets/weddings/eyes-1280.jpg" alt="Bride and groom, close portrait" loading="lazy" decoding="async"></picture></figure>
+</div></section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span class="name">Luis Calderón</span>
-    <nav aria-label="Footer"><a href="#work">Portfolio</a><a href="#offer">The offer</a><a href="mailto:contact@luiscalderonphoto.com">contact@luiscalderonphoto.com</a></nav>
-    <p class="tacredit">Mexico City · Site by <a href="https://studio.thinangle.com/?utm_source=luiscalderonphoto&utm_medium=referral&utm_campaign=site_credit" rel="noopener">Thin Angle</a></p>
-  </div>
+  <nav aria-label="Footer"><a href="#work">Work</a><a href="#offer">Offer</a><a href="#faq">Questions</a><a href="mailto:contact@luiscalderonphoto.com">contact@luiscalderonphoto.com</a><span>Mexico City · Site by <a href="https://studio.thinangle.com/?utm_source=luiscalderonphoto&utm_medium=referral&utm_campaign=site_credit" rel="noopener">Thin Angle</a></span></nav>
+  <span class="giant" id="giant">Luis Calderón</span>
 </footer>
-
 <script>
-// date strip → prefill the form and jump to it
 const today = new Date().toISOString().slice(0, 10);
 document.querySelectorAll('input[type=date]').forEach(i => i.min = today);
-const car = document.getElementById('car'), qt = document.getElementById('qt');
-document.getElementById('prev').onclick = () => car.scrollBy({left: -car.clientWidth * .8, behavior: 'smooth'});
-document.getElementById('next').onclick = () => car.scrollBy({left: car.clientWidth * .8, behavior: 'smooth'});
-document.getElementById('qp').onclick = () => qt.scrollBy({left: -qt.clientWidth, behavior: 'smooth'});
-document.getElementById('qn').onclick = () => qt.scrollBy({left: qt.clientWidth, behavior: 'smooth'});
+// footer wordmark: margin to margin
+const gi = document.getElementById('giant');
+function fit(){ gi.style.fontSize='100px'; const r=document.createRange(); r.selectNodeContents(gi); const w=r.getBoundingClientRect().width, cs=getComputedStyle(gi), a=gi.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight); gi.style.fontSize=(100*a/w*0.985)+'px'; }
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit); addEventListener('resize',fit);
 // inquiry form (preview: no endpoint yet; connect the GHL webhook before launch)
 const form = document.getElementById('leadForm'), msg = document.getElementById('msg'), t0 = Date.now();
 form.addEventListener('submit', e => {
