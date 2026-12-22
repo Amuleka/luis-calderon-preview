@@ -26,13 +26,13 @@ Pending with Luis before launch:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" type="image/webp" media="(max-width:600px)" imagesrcset="assets/weddings/hero-mobile-750.webp 750w, assets/weddings/hero-mobile-1143.webp 1143w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" media="(min-width:601px)" imagesrcset="assets/weddings/hero-desktop-1000.webp 1000w, assets/weddings/hero-desktop-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter+Tight:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <style>
 @font-face{font-family:"Inter Tight Fallback";src:local("Arial"),local("Helvetica");ascent-override:97.85%;descent-override:24.36%;line-gap-override:0%;size-adjust:99%}
 @font-face{font-family:"Instrument Fallback";src:local("Georgia"),local("Times New Roman");ascent-override:126.3%;descent-override:39.5%;line-gap-override:0%;size-adjust:78.4%}
-:root{--bg:#F6F2EA;--ink:#141414;--body:#33312d;--muted:#75716a;--line:#ddd6c9;--deep:#141414;--sand:#D8C7AA;
-  --serif:"Instrument Serif","Instrument Fallback",Georgia,serif;--sans:"Inter Tight","Inter Tight Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--bg:#F6F2EA;--ink:#141414;--body:#33312d;--muted:#75716a;--line:#ddd6c9;--deep:#141414;--accent:#8C1C1F;--sand:#D8C7AA;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--sans:"Inter Tight","Inter Tight Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --pad:clamp(18px,3vw,40px);--max:1240px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -42,16 +42,18 @@ a{color:inherit}
 [hidden]{display:none!important}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .label{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;color:var(--ink)}
-h2{font-size:clamp(38px,4.2vw,60px);line-height:1.04}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;color:var(--ink);font-optical-sizing:auto}
+h2{font-size:clamp(34px,3.7vw,54px);line-height:1.08}
 h1 em,h2 em{font-style:italic}
+h2 em{color:var(--accent)}
+.block h2 em,.offer h2 em,.book h2 em{color:inherit}
 section{padding:clamp(72px,9vw,128px) 0}
 .center{text-align:center}
-.center h2{max-width:15em;margin:14px auto 0}
+.center h2{max-width:17em;margin:14px auto 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn:hover{background:#3a3835;border-color:#3a3835}
-.btn.line{background:transparent;color:var(--ink)}
-.btn.line:hover{background:var(--ink);color:#fff}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.line{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn.line:hover{background:var(--accent);color:#fff}
 .btn.light{background:#fff;color:var(--ink);border-color:#fff}
 .btn.light:hover{background:var(--sand);border-color:var(--sand)}
 
@@ -66,8 +68,9 @@ section{padding:clamp(72px,9vw,128px) 0}
 .hero .copy{position:relative;z-index:2;padding:0 var(--pad) clamp(28px,3.4vw,48px);max-width:1000px}
 .hero .copy .label{display:none}
 .hero .label{color:#fff}
-.hero h1{font-size:clamp(48px,6vw,88px);line-height:1;color:#fff;margin:14px 0 12px}
+.hero h1{font-size:clamp(44px,5.4vw,80px);line-height:1.02;color:#fff;margin:14px 0 12px}
 .hero p{font-size:17px;color:#f1eee8;margin-bottom:26px}
+.hero .where{display:block;margin-top:8px;font:500 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase}
 
 .logos{padding:26px 0;background:var(--deep)}
 .logos ul{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px}
@@ -77,7 +80,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .about .grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,440px);gap:clamp(32px,6vw,96px);align-items:center;justify-content:center}
 .about figure{aspect-ratio:4/5;overflow:hidden}
 .about figure img{filter:grayscale(1)}
-.about h2{margin:14px 0 18px;font-size:clamp(38px,3.6vw,52px)}
+.about h2{margin:14px 0 18px;font-size:clamp(34px,3.2vw,46px)}
 .about p{margin-bottom:26px}
 
 .work{padding-top:0}
@@ -92,24 +95,24 @@ section{padding:clamp(72px,9vw,128px) 0}
 .over>picture img{object-position:50% 0}
 .over>picture,.over>picture img{position:absolute;inset:0}
 .card{position:relative;margin-bottom:-70px;background:var(--bg);max-width:640px;padding:clamp(36px,5vw,72px) clamp(24px,4vw,64px);text-align:center}
-.card h2{font-size:clamp(34px,3.6vw,52px)}
+.card h2{font-size:clamp(30px,3.2vw,46px)}
 .card p{margin:16px auto 0;max-width:26em}
 
 .boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(36px,4vw,56px)}
 .box{border:1px solid var(--ink);padding:30px 18px;text-align:center}
-.box h3{font-size:clamp(24px,2.1vw,30px);line-height:1.1}
+.box h3{font-size:clamp(20px,1.75vw,25px);line-height:1.15}
 .box p{margin-top:10px;font-size:14px;color:var(--muted)}
 
 .incl,.promise{padding-top:0}
 .duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1040px;margin:0 auto}
 .duo figure{aspect-ratio:4/5;overflow:hidden}
-.block{background:var(--deep);color:#f1eee8;padding:clamp(32px,4vw,60px);margin-left:-48px;position:relative}
+.block{background:var(--accent);color:#f1eee8;padding:clamp(32px,4vw,60px);margin-left:-48px;position:relative}
 .block.r{margin-left:0;margin-right:-48px;z-index:1}
-.block h2{color:#fff;font-size:clamp(32px,3.2vw,46px)}
+.block h2{color:#fff;font-size:clamp(29px,2.8vw,40px)}
 .block ul{list-style:none;margin-top:22px}
-.block li{padding:11px 0;border-top:1px solid rgba(255,255,255,.22);font-size:15px}
-.block li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
-.block li b{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-bottom:3px}
+.block li{padding:11px 0;border-top:1px solid rgba(255,255,255,.3);font-size:15px}
+.block li:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.block li b{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#F3D9C4;margin-bottom:3px}
 
 .offer{padding:0}
 .offer .head{background:var(--ink);text-align:center;padding:clamp(64px,8vw,110px) var(--pad) clamp(56px,6vw,88px)}
@@ -122,32 +125,32 @@ section{padding:clamp(72px,9vw,128px) 0}
 .offer .gifts .label{color:var(--muted)}
 .gifts ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;margin:22px 0 30px}
 .gifts li{font:500 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.gifts li::before{content:"✓";display:block;font-size:15px;color:var(--deep);margin-bottom:6px}
+.gifts li::before{content:"✓";display:block;font-size:15px;color:var(--accent);margin-bottom:6px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(36px,4vw,56px);text-align:center}
 .steps figure{aspect-ratio:4/5;overflow:hidden;margin-bottom:22px}
-.steps .n{display:block;font:400 clamp(44px,4vw,60px)/1 var(--serif);color:var(--deep)}
-.steps h3{font-size:clamp(26px,2.3vw,32px);margin:8px 0 8px}
+.steps .n{display:block;font:italic 400 clamp(40px,3.6vw,54px)/1 var(--serif);color:var(--accent)}
+.steps h3{font-size:clamp(23px,2vw,28px);margin:8px 0 8px}
 .steps p{font-size:15px;max-width:20em;margin:0 auto}
 
 .quote{background:#ECE4D5;text-align:center}
 .quote .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .quote .track::-webkit-scrollbar{display:none}
 .quote figure{flex:0 0 100%;scroll-snap-align:center;padding:0 var(--pad)}
-.quote blockquote{font:400 clamp(26px,2.8vw,40px)/1.25 var(--serif);color:var(--ink);max-width:22em;margin:18px auto 0}
+.quote blockquote{font:italic 400 clamp(23px,2.4vw,34px)/1.3 var(--serif);color:var(--ink);max-width:22em;margin:18px auto 0}
 .quote figcaption{margin-top:20px;font:500 11px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .quote .src{margin-top:8px;font-size:13px;color:var(--muted)}
 
 .inv .grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,380px);gap:clamp(32px,6vw,96px);align-items:center;justify-content:center}
 .inv figure{aspect-ratio:4/5;overflow:hidden}
-.inv h2{margin:14px 0 14px;font-size:clamp(38px,3.6vw,52px)}
+.inv h2{margin:14px 0 14px;font-size:clamp(34px,3.2vw,46px)}
 .inv p{margin-bottom:26px;max-width:24em}
 
 .faq{padding-top:0}
 .faq .list{max-width:760px;margin:clamp(28px,3vw,44px) auto 0;text-align:left}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;font:400 clamp(21px,1.8vw,26px)/1.2 var(--serif);color:var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;font:400 clamp(19px,1.6vw,23px)/1.25 var(--serif);color:var(--ink)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font:400 20px/1 var(--sans);color:var(--muted)}
 .faq details[open] summary::after{content:"–"}
@@ -194,7 +197,8 @@ footer .tacredit a{border-bottom:1px solid currentColor}
   .top .cta{display:none}
   .hero{min-height:560px;height:92svh}
   .hero picture img{object-position:50% 0}
-  .hero h1{font-size:50px}
+  .hero h1{font-size:44px}
+  .hero::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 20%,rgba(0,0,0,.1) 40%,rgba(0,0,0,.82) 68%,rgba(0,0,0,.9))}
   .hero h1 em{display:block}
   .hero .copy .label{display:block}
   .hero .copy{padding-bottom:40px}
@@ -202,7 +206,7 @@ footer .tacredit a{border-bottom:1px solid currentColor}
   .offer .photo{aspect-ratio:4/3}
   .over{min-height:560px}
   .over>picture img{object-position:62% 0}
-  h2{font-size:38px}
+  h2{font-size:33px}
   .about .grid,.inv .grid,.duo{grid-template-columns:1fr}
   .block,.block.r{margin:-40px 16px 0}
   .duo .block.r{order:2}
@@ -229,9 +233,9 @@ footer .tacredit a{border-bottom:1px solid currentColor}
     <img src="assets/weddings/hero-desktop-1600.jpg" width="1600" height="1000" fetchpriority="high" decoding="async" alt="A groom carries his bride's veil as they walk through Mexico City">
   </picture>
   <div class="copy">
-    <span class="label">Editorial wedding photography · Mexico City</span>
+    <span class="label">Editorial wedding photography</span>
     <h1>Getting married <em>in Mexico?</em></h1>
-    <p>Your photographer is already here.</p>
+    <p>Your photographer is already here. <span class="where">Based in Mexico City · San Miguel de Allende, Oaxaca and across Mexico.</span></p>
     <a class="btn light" href="#inquire">Check your date</a>
   </div>
 </section>
@@ -261,7 +265,7 @@ footer .tacredit a{border-bottom:1px solid currentColor}
 <section class="work" id="work">
   <div class="wrap center">
     <span class="label">The portfolio</span>
-    <h2>Covers, campaigns <em>&amp; now, weddings.</em></h2>
+    <h2>Covers, campaigns <em>&amp; now,&nbsp;weddings.</em></h2>
   </div>
   <div class="car" id="car" tabindex="0" aria-label="Portfolio">
       <figure style="--r:0.746"><img loading="lazy" decoding="async" width="800" height="1073" src="assets/portfolio/rayas-800.jpg" srcset="assets/portfolio/rayas-800.webp 800w" sizes="(max-width:600px) 78vw, 30vw" alt="Fashion photograph of a woman in red and white stripes"></figure>
@@ -289,7 +293,7 @@ footer .tacredit a{border-bottom:1px solid currentColor}
 <section class="why" id="why">
   <div class="wrap center">
     <span class="label">Why a photographer who lives here</span>
-    <h2>Already in Mexico. <em>Nothing to fly in.</em></h2>
+    <h2>Already in Mexico. <em>Nothing to fly&nbsp;in.</em></h2>
     <div class="boxes">
       <div class="box"><h3>No flights, no hotel</h3><p>That money stays in your budget.</p></div>
       <div class="box"><h3>No work permit</h3><p>He lives and works here.</p></div>
@@ -352,9 +356,9 @@ footer .tacredit a{border-bottom:1px solid currentColor}
     <div class="block r">
       <h2>Luis's <em>promise.</em></h2>
       <ul>
-        <li><b>Love your portraits</b>Or he photographs you again before you fly home, free.</li>
-        <li><b>Everything in writing</b>Date, coverage, price and delivery, before you pay.</li>
-        <li><b>One price</b>The quote you accept is what you pay.</li>
+        <li><b>Love your portraits</b> Or Luis repeats your couple portrait session before you fly home, free.</li>
+        <li><b>Everything in writing</b> Date, coverage, price and delivery, before you pay.</li>
+        <li><b>One price</b> The quote you accept is what you pay.</li>
       </ul>
     </div>
     <figure><img loading="lazy" decoding="async" width="640" height="800" src="assets/weddings/eyes-640.jpg" srcset="assets/weddings/eyes-640.webp 640w, assets/weddings/eyes-1280.webp 1280w" sizes="(max-width:600px) 100vw, 520px" alt="Bride and groom looking straight at the camera"></figure>
@@ -392,7 +396,7 @@ footer .tacredit a{border-bottom:1px solid currentColor}
       <details><summary>Where do you photograph weddings?</summary><p>Mexico City and central Mexico: San Miguel de Allende, Valle de Bravo, Puebla and Querétaro. Other places, just ask.</p></details>
       <details><summary>Are there travel costs?</summary><p>Not in Mexico City. Outside the city, any travel is in your quote before you book.</p></details>
       <details><summary>How does booking work from the United States?</summary><p>Everything is online and in English: your inquiry, your agreement and your retainer.</p></details>
-      <details><summary>Can we see a full wedding?</summary><p>Weddings are new for Luis. That is why the first three couples get the founding rate, the Founding Collection and his portrait promise.</p></details>
+      <details><summary>Can we see a full wedding?</summary><p>Luis is opening his calendar to a small number of weddings for the first time, after more than 15 years directing editorial and campaign shoots. To build his wedding portfolio, the first three couples receive the founding rate and the Founding Collection.</p></details>
     </div>
   </div>
 </section>
@@ -421,7 +425,7 @@ footer .tacredit a{border-bottom:1px solid currentColor}
           <option value="">Choose a range</option><option>Under $3,000 USD</option><option>$3,000 to $4,500 USD</option><option>$4,500 to $6,000 USD</option><option>More than $6,000 USD</option><option>Not sure yet</option>
         </select></div>
       <div class="full"><label for="notes">Anything else <span class="opt">(optional)</span></label><textarea id="notes" name="notes"></textarea></div>
-      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true" inert><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="full submit-row">
         <button class="btn" type="submit">Check your date</button>
         <span class="fine">No spam. Luis only uses this to answer you.</span>
