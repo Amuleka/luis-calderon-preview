@@ -3,6 +3,9 @@
 Luis Calderón · destination wedding page (English, US couples marrying in Mexico). PREVIEW, v1 Dec 21 2026.
 Pending with Luis before launch:
   1. Price: "from $3,000 USD" and "first three weddings" are Amulek's working numbers.
+  1b. OFFER DRAFT (needs Luis's OK): Founding Collection bonuses (welcome session, film portrait, signed print, family portraits),
+      portrait guarantee (reshoot before they fly home), 72-hour first look, written light/location plan, printing rights.
+      Update "3 of 3" (#left) by hand as dates book.
   2. What is included (second photographer, gallery) and the film-negative option.
   3. Area covered and travel: Mexico City with no travel cost; San Miguel / Valle de Bravo / Puebla / Querétaro quoted up front.
   4. English: agreement and messages in English; reply time (one business day).
@@ -148,6 +151,47 @@ section{padding:clamp(80px,10vw,140px) 0}
 .inv .film b{font-weight:600;color:var(--ink)}
 .inv .btn{margin-top:28px}
 
+/* included / offer / promise / words */
+.lede{margin-top:20px;font-size:17px;max-width:28em}
+.incl{border-top:1px solid var(--line)}
+.incl .grid,.offer .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(36px,6vw,104px);align-items:start}
+.incl h2,.offer h2{max-width:11em}
+.feat{list-style:none}
+.feat li{display:grid;grid-template-columns:1fr 1.3fr;gap:6px 24px;padding:17px 0;border-top:1px solid var(--line);align-items:baseline}
+.feat li:last-child{border-bottom:1px solid var(--line)}
+.feat b{font:400 22px/1.2 var(--serif);color:var(--ink)}
+.feat span{font-size:15px}
+.offer{background:#111;color:var(--on-dark)}
+.offer .sec-head{border-top-color:var(--on-dark)}
+.offer .label{color:var(--on-dark-muted)}
+.offer h2{color:#fff}
+.offer .lede{color:#c9c9c5}
+.offer .left{margin:28px 0 24px;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.offer .btn{background:#fff;color:var(--ink);border-color:#fff}
+.offer .btn:hover{background:#e9e9e5}
+.bonus,.how{list-style:none}
+.bonus li,.how li{display:grid;grid-template-columns:44px 1fr;gap:0 16px;padding:22px 0 24px;border-top:1px solid #3a3a38}
+.bonus li:last-child{border-bottom:1px solid #3a3a38}
+.bonus .n,.how .n{font:500 12px/1.9 var(--sans);letter-spacing:.16em;color:var(--on-dark-muted)}
+.bonus h3{font:400 clamp(24px,2.1vw,30px)/1.15 var(--serif);color:#fff;margin-bottom:6px}
+.bonus p{color:#c9c9c5;font-size:15px;max-width:34em}
+.promise h2{max-width:13em;margin-bottom:clamp(36px,5vw,64px)}
+.promise .cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.promise .cols>div{padding:24px clamp(18px,2.6vw,40px) 0 0}
+.promise .cols>div+div{border-left:1px solid var(--line);padding-left:clamp(18px,2.6vw,40px)}
+.promise h3{font:400 clamp(24px,2vw,30px)/1.15 var(--serif);color:var(--ink);margin-bottom:10px}
+.promise p{font-size:15px;max-width:30em}
+.words{background:var(--paper)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}
+.quotes blockquote{font:400 clamp(22px,1.9vw,28px)/1.3 var(--serif);color:var(--ink)}
+.quotes figcaption{margin-top:18px;font:500 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.words .tr{margin-top:clamp(28px,3vw,44px);font-size:13px;color:var(--muted)}
+.how li{border-top-color:var(--line)}
+.how li:last-child{border-bottom:1px solid var(--line)}
+.how .n{color:var(--muted)}
+.how h3{font:400 clamp(24px,2.1vw,30px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.how p{font-size:15px;max-width:30em}
+
 /* faq */
 .faq{background:var(--paper)}
 .faq .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(32px,6vw,96px)}
@@ -195,13 +239,16 @@ footer .tacredit a{border-bottom-color:currentColor}
   .check form{grid-template-columns:1fr 1fr}
   .check .q{grid-column:1/-1;padding-bottom:0}
   .check .btn{grid-column:1/-1}
-  .story .intro,.edit .intro,.why .grid,.about .grid,.inv .grid,.faq .grid,.book .grid{grid-template-columns:1fr}
+  .story .intro,.edit .intro,.why .grid,.incl .grid,.offer .grid,.quotes,.about .grid,.inv .grid,.faq .grid,.book .grid{grid-template-columns:1fr}
   .why figure{max-width:420px}
   .why li{grid-template-columns:36px 1fr}
   .why li p{grid-column:2}
   .logos ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 16px}
   .edit .row{grid-template-columns:1fr 1fr}
   .book figure{display:none}
+  .promise .cols{grid-template-columns:1fr}
+  .promise .cols>div,.promise .cols>div+div{border-left:0;padding:22px 0 26px;border-top:1px solid var(--line)}
+  .promise .cols>div:first-child{border-top:0}
 }
 @media (max-width:600px){
   .top{padding:20px var(--pad)}
@@ -225,6 +272,8 @@ footer .tacredit a{border-bottom-color:currentColor}
   .s4{grid-column:7/13;margin-top:56px}
   .about figure{max-width:none}
   form.lead{grid-template-columns:1fr}
+  .feat li{grid-template-columns:1fr}
+  .offer .btn{width:100%}
   .submit-row .btn,.inv .btn{width:100%}
 }
 </style>
@@ -348,6 +397,72 @@ footer .tacredit a{border-bottom-color:currentColor}
   </div>
 </section>
 
+<section class="incl" id="included">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">What's included</span></div>
+    <div class="grid">
+      <div>
+        <h2 class="serif">Everything you need. <em>Nothing to arrange.</em></h2>
+        <p class="lede">One photographer who directs, plans and delivers, from your first message to your finished gallery.</p>
+      </div>
+      <ul class="feat">
+        <li><b>Luis, in person.</b><span>He photographs and directs your day himself. No associates sent in his place.</span></li>
+        <li><b>Full wedding day coverage.</b><span>A second photographer covers your guests and the moments around you.</span></li>
+        <li><b>A directed portrait session.</b><span>Time set aside for the two of you, in the best light of the day.</span></li>
+        <li><b>A written light and location plan.</b><span>Where and when each portrait happens at your venue, sent before you travel.</span></li>
+        <li><b>Your timeline, planned with you.</b><span>Built with you and your planner, in English.</span></li>
+        <li><b>A first look within 72 hours.</b><span>A small set of finished photographs while you're still celebrating.</span></li>
+        <li><b>An edited online gallery.</b><span>In color and black and white, with full printing rights.</span></li>
+        <li><b>No travel fees in Mexico City.</b><span>No flights, no hotel nights, no travel days on your invoice.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">For the first three couples</span></div>
+    <div class="grid">
+      <div>
+        <h2 class="serif">Book one of the first three dates. <em>The Founding Collection is on Luis.</em></h2>
+        <p class="lede">Luis is opening his calendar to weddings with three founding couples. They book at the introductory rate and receive four extras at no cost.</p>
+        <p class="left"><span id="left">3 of 3</span> founding dates open</p>
+        <a class="btn" href="#inquire">Check your date</a>
+      </div>
+      <ol class="bonus">
+        <li><span class="n">01</span><div><h3>A welcome portrait session</h3><p>A relaxed session in Mexico City in the days before your wedding. You get used to the camera, and you go home with a second set of portraits.</p></div></li>
+        <li><span class="n">02</span><div><h3>A portrait on real film</h3><p>One portrait of the two of you made on a negative, the way magazine portraits were made for a century. Something that lasts a lifetime.</p></div></li>
+        <li><span class="n">03</span><div><h3>A print, ready to frame</h3><p>Your favorite photograph, printed and signed by Luis, in your hands before you fly home or shipped to you.</p></div></li>
+        <li><span class="n">04</span><div><h3>Family portraits, directed</h3><p>A short, organized portrait of each family on the day, lit and directed like the rest of your photographs.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="promise" id="promise">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Luis's promise</span></div>
+    <h2 class="serif">Love your portraits, <em>or he photographs you again.</em></h2>
+    <div class="cols">
+      <div><h3>The portrait guarantee</h3><p>If you don't love the portraits of the two of you, tell Luis when you see your first look. He will photograph you again in Mexico City before you fly home, at no cost.</p></div>
+      <div><h3>Everything in writing</h3><p>Your date, your coverage, your price and your delivery date are in a signed agreement in English before you pay a retainer. No surprises later.</p></div>
+      <div><h3>The price you're quoted</h3><p>The quote you accept is the price you pay. No travel added afterwards, no fee for your venue, no charge for extra photographs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="words" aria-label="What clients say">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">In the words of people he has photographed and worked with</span></div>
+    <div class="quotes">
+      <figure><blockquote>“I love his creativity and the confidence he gives you in front of the camera. It is always a pleasure to work with him.”</blockquote><figcaption>Leti Santos · Public figure</figcaption></figure>
+      <figure><blockquote>“His work is impeccable, with a strong point of view and an excellent command of light. I recommend him completely.”</blockquote><figcaption>José Carlos Muñoz · Image designer and makeup artist</figcaption></figure>
+      <figure><blockquote>“I have worked with Luis for more than 15 years, and it has always been an excellent experience from start to finish.”</blockquote><figcaption>Karla Gil · Producer</figcaption></figure>
+    </div>
+    <p class="tr">Translated from Spanish. From his editorial and campaign clients.</p>
+  </div>
+</section>
+
 <section class="inv" id="investment">
   <div class="wrap">
     <div class="sec-head"><span class="label">Investment</span></div>
@@ -355,19 +470,14 @@ footer .tacredit a{border-bottom-color:currentColor}
       <div>
         <h2 class="serif">An introductory rate for <em>the first three weddings.</em></h2>
         <p class="price">From $3,000 USD <span>· wedding day in Mexico City</span></p>
-        <p class="why-rate">Weddings are a new chapter for Luis. The first three couples book at this rate. After that, it goes up.</p>
+        <p class="why-rate">Weddings are a new chapter for Luis. The first three couples book at this rate, with the Founding Collection included. After that, the rate goes up.</p>
         <a class="btn" href="#inquire">Check your date</a>
       </div>
-      <div>
-        <ul>
-          <li>Luis as your photographer and director</li>
-          <li>Wedding day coverage, with a second photographer</li>
-          <li>A directed portrait session of the two of you</li>
-          <li>Edited online gallery in color and black and white</li>
-          <li>No travel fees in Mexico City</li>
-        </ul>
-        <p class="film"><b>Portraits on film.</b> Ask about adding a portrait made on a real negative, something that lasts a lifetime.</p>
-      </div>
+      <ol class="how">
+        <li><span class="n">01</span><div><h3>Send your date</h3><p>Tell Luis when and where. You get a reply by email within one business day.</p></div></li>
+        <li><span class="n">02</span><div><h3>Reserve it</h3><p>You receive your quote and agreement in English. A retainer holds your date.</p></div></li>
+        <li><span class="n">03</span><div><h3>Arrive and enjoy</h3><p>Your plan is ready before you land. On the day, your only job is to be there.</p></div></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -380,7 +490,7 @@ footer .tacredit a{border-bottom-color:currentColor}
       <details><summary>Are there travel costs?</summary><p>Not in Mexico City. For weddings a drive away, any travel cost is small and written into your quote before you book. There are no international flights to pay for.</p></details>
       <details><summary>Do you cover the whole day?</summary><p>Yes. Luis leads the day and directs your portraits, and a second photographer covers the moments around you, so nothing is missed.</p></details>
       <details><summary>We live in the United States. How does booking work?</summary><p>Everything is done online and in English: your inquiry, a written agreement and a retainer to hold your date. You plan your timeline with Luis before you travel.</p></details>
-      <details><summary>Can we see a full wedding?</summary><p>The photographs on this page are one couple in Mexico City. The rest of Luis's portfolio is editorial and campaign work, which is why the first weddings are at an introductory rate.</p></details>
+      <details><summary>Can we see a full wedding?</summary><p>The photographs on this page are one couple in Mexico City. The rest of Luis's portfolio is editorial and campaign work, which is why the first three couples get an introductory rate, the Founding Collection and a portrait guarantee.</p></details>
     </div>
   </div>
 </section>
@@ -427,7 +537,7 @@ footer .tacredit a{border-bottom-color:currentColor}
   <div class="wrap">
     <span class="name">Luis Calderón</span>
     <nav aria-label="Footer">
-      <a href="#work">Work</a><a href="#why">Why Mexico-based</a><a href="#investment">Investment</a><a href="mailto:contact@luiscalderonphoto.com">contact@luiscalderonphoto.com</a>
+      <a href="#work">Work</a><a href="#why">Why Mexico-based</a><a href="#offer">The offer</a><a href="#investment">Investment</a><a href="mailto:contact@luiscalderonphoto.com">contact@luiscalderonphoto.com</a>
     </nav>
     <p class="tacredit">Mexico City · Site by <a href="https://studio.thinangle.com/?utm_source=luiscalderonphoto&utm_medium=referral&utm_campaign=site_credit" rel="noopener">Thin Angle</a></p>
   </div>
