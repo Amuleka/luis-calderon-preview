@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you · Luis Calderón</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FAFAF8;--ink:#111;--body:#2b2b2b;--muted:#6b6b6b;--line:#e4e3df;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--body);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+.top{display:flex;justify-content:center;padding:32px var(--pad) 0}
+.name{font:600 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(48px,8vh,96px) var(--pad)}
+.card{width:100%;max-width:640px;text-align:center}
+.label{font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 clamp(44px,5.4vw,84px)/1.03 var(--serif);color:var(--ink);letter-spacing:-.01em;margin:18px 0 22px}
+h1 em{font-style:italic}
+.lead{max-width:30em;margin:0 auto;font-size:17px}
+.rule{width:40px;height:1px;background:var(--ink);margin:40px auto}
+.next{list-style:none;display:flex;justify-content:center;gap:clamp(18px,3vw,36px);font:500 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.next li span{display:block;font:italic 400 18px/1 var(--serif);letter-spacing:0;color:var(--muted);text-transform:none;margin-bottom:8px}
+.tlink{display:inline-block;margin-top:44px;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:5px;border-bottom:1px solid var(--ink)}
+footer{text-align:center;padding:0 var(--pad) 32px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><a class="name" href="weddings.html">Luis Calderón</a></header>
+<main>
+  <div class="card">
+    <span class="label">Inquiry received</span>
+    <h1>Thank you<span id="nm"></span>.<br><em>Luis has your date.</em></h1>
+    <p class="lead">He'll check his calendar and reply by email within one business day. Please look in your spam folder too.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <ol class="next" aria-label="Next steps">
+      <li><span>i</span>Date check</li>
+      <li><span>ii</span>Reply by email</li>
+      <li><span>iii</span>Your quote</li>
+    </ol>
+    <a class="tlink" href="weddings.html#work">Back to the photographs</a>
+  </div>
+</main>
+<footer>Questions? <a href="mailto:contact@luiscalderonphoto.com">contact@luiscalderonphoto.com</a></footer>
+<script>
+let s = {}; try { s = JSON.parse(sessionStorage.getItem('lc_wedding') || '{}'); } catch (_) {}
+const n = (s.n || '').trim().split(/\s+/)[0];
+if (n) document.getElementById('nm').textContent = ', ' + n;
+</script>
+</body>
+</html>
