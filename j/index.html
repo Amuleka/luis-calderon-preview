@@ -24,91 +24,96 @@ Pending with Luis before launch:
 <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;700&display=swap">
 <style>
-:root{--ink:#111;--paper:#fff;--soft:#777;--line:rgba(0,0,0,.28);--wine:#6E1F2B;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--m:24px;--mast:15.5vw}
+:root{--ink:#15110C;--paper:#F9F9F7;--soft:#6B645C;--dark:#1E1E1E;--wine:#6E1F2B;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--hv:"Helvetica Neue",Helvetica,Arial,sans-serif;--z:1}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--mast)}
-body{background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;width:100%;height:auto}picture{display:block}a{color:inherit;text-decoration:none}ol,ul{list-style:none}
-.lb{font:400 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.st{font:600 34px/1.06 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
-/* fixed masthead */
-.mast{position:fixed;top:0;left:0;right:0;z-index:30;height:calc(var(--mast) + 40px);background:linear-gradient(var(--paper) 0,var(--paper) 30%,rgba(255,255,255,0));pointer-events:none}
-.mast a{pointer-events:auto}
-.mast{transition:background .4s}.mast .name,.mast .mi{transition:opacity .4s}
-.mast.off{background:none}.mast.off .name,.mast.off .mi{opacity:0}
-.mast .menu,.mast .ct{position:absolute;top:26px;font:600 16px/1 var(--sans);text-transform:uppercase}
-.mast .menu{left:20px}.mast .ct{right:20px}
-.mast .mi{position:absolute;top:26px;left:17.5%;right:17.5%;display:flex;justify-content:space-between}
-.mast .name{position:absolute;top:40px;left:0;right:0;text-align:center;font:400 13.6vw/.9 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 13px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}picture{display:block;height:100%}a{color:inherit;text-decoration:none}ol,ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.lb{font:400 11px/1.2 var(--hv);letter-spacing:.05em;text-transform:uppercase}
+.st{font:700 44px/1.04 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.ul{border-bottom:1px solid currentColor;padding-bottom:3px}
+.im{margin:0;overflow:hidden}
+.ln{position:absolute;left:0;right:0;height:1px;background:var(--ink)}
+/* fixed header */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;pointer-events:none}
+.top a,.top button{pointer-events:auto}
+.top .menu,.top .ct{position:absolute;top:32px;font:700 17px/1 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
+.top .menu{left:20px}.top .ct{right:20px}
+.top .burger{display:none}
+.logo{position:fixed;top:0;left:0;right:0;z-index:30;height:20vw;pointer-events:none;background:linear-gradient(var(--paper) 0,var(--paper) 22%,rgba(249,249,247,0));transition:opacity .5s}
+.logo .mi{position:absolute;top:27px;left:17.6vw;right:17.6vw;display:flex;justify-content:space-between}
+.logo .name{position:absolute;top:3.4vw;left:0;right:0;text-align:center;font:400 15.4vw/1 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.logo.off{opacity:0}
+.tag{position:fixed;left:0;right:0;bottom:22px;z-index:20;text-align:center;transition:opacity .4s;pointer-events:none}
+.tag.off{opacity:0}
+.nav2{position:fixed;inset:0;z-index:50;background:var(--paper);display:none;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+.nav2.on{display:flex}
+.nav2 a{font:700 34px/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.nav2 button{position:absolute;top:32px;left:20px;font:700 17px/1 var(--sans);text-transform:uppercase}
 /* hero */
-.hero{height:100vh;min-height:620px;position:relative}
-.hero .ph{position:absolute;left:50%;top:calc(var(--mast) + 28px);transform:translateX(-50%);width:21vw;min-width:230px}
-.hero .ph img{height:42vh;min-height:300px;object-fit:cover;object-position:50% 100%}
-.hero h1{position:absolute;left:0;right:0;bottom:44px;text-align:center}
-/* scatter */
-.sc{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 var(--m);align-items:start}
-.ph figcaption{font:400 9px/1.4 var(--sans);letter-spacing:.14em;color:var(--soft);margin-top:10px}
-.bl{margin-left:calc(var(--m)*-1)}.br{margin-right:calc(var(--m)*-1)}
-.a1{grid-column:1/3}.a2{grid-column:4/8;margin-top:10px}.a3{grid-column:10/13;height:0}.t1{grid-column:8/13;margin-top:250px}
-.b1{grid-column:1/5;margin-top:190px}.b2{grid-column:7/11;margin-top:150px}.t2{grid-column:5/11;margin-top:60px}
-.c1{grid-column:4/8;margin-top:230px}.c2{grid-column:11/13;margin-top:170px}.t3{grid-column:8/13;margin-top:-190px}
-.d1{grid-column:7/11;margin-top:230px}.t4{grid-column:2/9;margin-top:90px}.d2{grid-column:9/13;margin-top:-30px}
-.e1{grid-column:1/6;margin-top:260px}.e2{grid-column:6/10;margin-top:120px}
-/* logos */
-.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:190px 0 0;padding:34px var(--m) 44px;display:flex;flex-direction:column;align-items:center;gap:28px}
-.logos div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 90px}
-.logos img{width:auto;height:30px;filter:brightness(0)}
-/* big statement */
-.big{padding:190px var(--m) 0;position:relative}
-.big .st{font-size:44px;text-align:center;max-width:19em;margin:0 auto}
-.big .ph{width:15vw;margin:60px 0 0 auto}
-.rule{border-top:1px solid var(--line);margin-top:8px}
-/* quotes */
-.quo{padding:110px var(--m) 0;text-align:center}
-.quo .two{display:flex;justify-content:center;gap:16px;margin:40px 0 28px}
-.quo .two .ph{width:150px}
-.quo blockquote{max-width:46em;margin:0 auto;font-size:13px}
-.quo .who{margin-top:22px}
-/* about + tables */
-.ab{padding-top:210px}
-.ab .p1{grid-column:1/5;grid-row:1/4}
-.ab .tx{grid-column:7/12}
-.ab .tx p{margin-top:22px;max-width:36em}
-.ab h2,.sv h2{font:600 22px/1.1 var(--sans);text-transform:uppercase}
-.ab .l1{grid-column:7/12;margin-top:110px}
-.ab .l2{grid-column:7/12;margin-top:90px}
-.num li{display:flex;gap:26px;align-items:baseline;border-bottom:1px solid var(--line);padding:13px 0;font:400 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.num span{color:var(--soft);width:26px}
-.kv div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:13px 0;font:400 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.kv dd{color:var(--wine)}
-.num,.kv{margin-top:18px}
-/* services */
-.sv{padding-top:210px}
-.sv .tx{grid-column:2/7}
-.sv .p1{grid-column:8/13}
-.sv .num li{font:600 22px/1.1 var(--sans);letter-spacing:0;padding:20px 0}
-.sv .num span{font:400 11px/1 var(--sans);letter-spacing:.06em}
-.sv small{display:block;font:400 13px/1.5 var(--sans);text-transform:none;color:var(--soft);margin-top:6px}
-/* dark */
-.dark{background:#1d1d1d;color:#fff;margin-top:190px;padding:150px var(--m);text-align:center}
-.dark .st{font-size:64px}
-.dark p+p{margin:18px 0 40px}
-.dark .price{font:400 15px/1.5 var(--sans)}
-.btn{display:inline-block;background:var(--wine);color:#fff;font:600 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:20px 34px;border:0;cursor:pointer}
-/* form */
-.bk{padding-top:150px}
-.bk .p1{grid-column:1/5}
-.bk .r{grid-column:6/12}
-.bk .r>p{margin:12px 0 40px;color:var(--soft)}
-form.lead{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+.hero{height:100vh;min-height:640px;position:relative}
+.hero .im{position:absolute;left:50%;top:15vw;transform:translateX(-50%);width:21.5vw;height:26.5vw}
+/* gallery */
+.gal{position:relative;height:272.8vw}
+.gal .im{position:absolute;overflow:visible;will-change:transform}
+.gal .im picture{height:auto;overflow:hidden}
+.gal figcaption{font:300 .87vw/1 var(--sans);letter-spacing:.14em;color:var(--soft);margin-top:.7vw;white-space:nowrap}
+.gal .st{position:absolute;font-size:1.62vw}
+.gal .st span{display:block;opacity:.32;transition:opacity .5s}
+.gal .st span.on{opacity:1}
+/* featured in */
+.fi{position:relative;height:178px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;text-align:center}
+.fi p{padding-top:36px}
+.fi .track{position:absolute;top:78px;left:0;display:flex;width:max-content;animation:mq 38s linear infinite}
+.fi .set{display:flex;align-items:center;gap:110px;padding-right:110px}
+.fi img{width:auto;height:34px;object-fit:contain;filter:brightness(0)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* canvases */
+.cv{position:relative;width:1200px;margin:0 auto;zoom:var(--z)}
+.sec{position:relative}
+.sec.line{border-bottom:1px solid var(--ink)}
+.fw h2{font:700 40px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.fw .names li{font:400 13px/1 var(--hv);letter-spacing:.01em;text-transform:uppercase;margin-bottom:20px}
+.fw .names li:first-child span{border-bottom:1px solid var(--ink);padding-bottom:3px}
+.fw .names li:not(:first-child){color:var(--soft)}
+.fw .mid{text-align:center}
+.fw .all{font:400 13px/1 var(--hv);text-transform:uppercase}
+.qt .st{text-align:center}
+.ts .lb0{text-align:center}
+.ts .q{text-align:center}
+.ts blockquote{font:400 13px/1.4 var(--sans);letter-spacing:.01em;min-height:76px}
+.ts .who{font:700 17px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;margin-top:22px}
+.ts .next{text-align:right}
+.tr h2{font:700 40px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.tr .body p+p{margin-top:18px}
+.tr .five{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.tr .five li{font:700 15px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;display:flex;gap:8px;align-items:baseline}
+.tr .five span{font:400 11px/1 var(--hv);letter-spacing:.05em;color:var(--soft)}
+.tr h3{font:700 24px/1.1 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.tr .tbl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding:21px 4px 8px 234px}
+.tr .tbl dd{text-align:right}
+.dark{background:var(--dark);color:var(--paper)}
+.sv ol li{display:flex;gap:10px;align-items:flex-start;height:110px;padding-top:46px;border-bottom:1px solid var(--paper);font:700 34px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.sv ol li span{font:400 11px/1 var(--hv);letter-spacing:.05em;padding-top:6px;width:14px}
+.sv .a{z-index:2}
+.sv .more{text-align:right}
+.gt h2{font:700 56px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.gt .s2{font:700 32px/1.1 var(--sans);text-transform:uppercase}
+.gt .enq span{margin-left:10px}
+/* form (added) */
+.bk{border-top:1px solid var(--ink);padding:110px 0}
+.bk .in{width:min(1200px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:60px}
+.bk h2{font:700 40px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.bk .in>div>p{margin:14px 0 0;max-width:26em}
+form.lead{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
 form.lead .full{grid-column:1/-1}
-label{display:block;font:400 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+label{display:block;font:400 11px/1.2 var(--hv);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
 .opt{color:var(--soft)}
-input,select,textarea{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 16px/1.3 var(--sans);color:var(--ink);padding:10px 0;border-radius:0;appearance:none;-webkit-appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,#111 50%),linear-gradient(135deg,#111 50%,transparent 50%);background-position:calc(100% - 10px) 20px,calc(100% - 5px) 20px;background-size:5px 5px;background-repeat:no-repeat}
-textarea{min-height:76px;resize:vertical}
+input,select,textarea{width:100%;min-height:42px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 16px/1.3 var(--sans);color:var(--ink);padding:9px 0;border-radius:0;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#15110C 50%),linear-gradient(135deg,#15110C 50%,transparent 50%);background-position:calc(100% - 10px) 19px,calc(100% - 5px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+textarea{min-height:70px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-bottom:2px solid var(--wine)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .err{border-bottom-color:var(--wine)!important}
@@ -116,110 +121,173 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offse
 .nodate input{width:16px;height:16px;min-height:0;padding:0;flex:none;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--wine)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .submit-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.fine{font-size:12px;color:var(--soft)}.msg{font-size:14px;color:var(--wine)}
-/* footer grid */
-footer{margin-top:170px;border-top:1px solid var(--line)}
-footer .gr{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)}
-footer .gr>div{padding:36px 44px 44px}
-footer .gr>div+div{border-left:1px solid var(--line)}
-footer .mid{text-align:center}
-footer .mono{font:400 96px/1 var(--serif);font-style:italic;letter-spacing:-.06em;display:block;margin-bottom:18px}
-footer h3{font:400 14px/1.3 var(--sans);text-transform:uppercase;margin-bottom:26px}
-footer .lk{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
-footer .lk a{border-bottom:1px solid var(--line);padding:12px 0}
-footer .mid p{max-width:24em;margin:0 auto;font-size:11px}
-footer .last p{font-size:13px;max-width:26em}
-footer .wr{display:inline-block;margin-top:30px;border-bottom:1px solid var(--ink);padding-bottom:8px}
-footer .bot{display:flex;justify-content:space-between;padding:20px 44px}
+.btn{background:var(--wine);color:#fff;font:400 11px/1 var(--hv);letter-spacing:.05em;text-transform:uppercase;padding:18px 30px}
+.fine{font-size:12px;color:var(--soft)}.msg{font-size:13px;color:var(--wine)}
+/* footer */
+.ft{border-top:1px solid var(--ink)}
+.ft .ex h3,.ft .av h3{font:400 14px/1.1 var(--hv);letter-spacing:.05em;text-transform:uppercase;margin-bottom:34px}
+.ft .ex div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.ft .ex a{border-bottom:1px solid var(--ink);padding:0 0 10px;margin-bottom:34px;text-align:center}
+.ft .ex a:nth-child(3n+1){text-align:left}.ft .ex a:nth-child(3n){text-align:right}
+.ft .mono{font:italic 400 110px/106px var(--serif);letter-spacing:-.07em;text-align:center}
+.ft .about{text-align:center;font:400 10px/1.4 var(--hv)}
+.ft .av h3{margin-bottom:12px}
+.ft .av p{font:400 12px/1.4 var(--hv)}
+.ft .av a{display:inline-block;margin-top:26px}
+.ft .th{display:grid;grid-template-columns:repeat(4,96px);gap:5px}
+.ft .th .im{height:96px}
+.ft .bot{display:flex;justify-content:space-between;font-size:10px}
+.ft .v{position:absolute;top:0;width:1px;height:261px;background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.fi .track{animation:none}.gal .st span{opacity:1}}
+@media (min-width:761px){.fw h2{position:absolute;left:10px;top:84px;width:780px;}.fw .a{position:absolute;left:10px;top:170px;width:275px;height:600px;}.fw .b{position:absolute;left:315px;top:170px;width:402px;height:600px;}.fw .c{position:absolute;left:745px;top:170px;width:276px;height:600px;}.fw .names{position:absolute;left:1073px;top:650px;width:142px;}.fw .mid{position:absolute;left:314px;top:794px;width:406px;}.fw .all{position:absolute;left:10px;top:856px;}.qt .a{position:absolute;left:20px;top:24px;width:180px;height:236px;}.qt .b{position:absolute;left:1000px;top:18px;width:150px;height:186px;}.qt .c{position:absolute;left:990px;top:530px;width:185px;height:245px;}.qt .st{position:absolute;left:60px;top:333px;width:1080px;}.ts .lb0{position:absolute;left:0px;top:36px;width:1200px;}.ts .a{position:absolute;left:445px;top:117px;width:147px;height:200px;}.ts .b{position:absolute;left:609px;top:117px;width:147px;height:200px;}.ts .q{position:absolute;left:304px;top:332px;width:592px;}.ts .back{position:absolute;left:11px;top:526px;}.ts .next{position:absolute;left:1089px;top:526px;width:100px;}.tr h2{position:absolute;left:11px;top:116px;width:560px;}.tr .body{position:absolute;left:11px;top:189px;width:382px;}.tr .a{position:absolute;left:604px;top:120px;width:553px;height:567px;}.tr .lbl{position:absolute;left:12px;top:760px;}.tr .five{position:absolute;left:12px;top:790px;width:1176px;height:74px;}.tr .b{position:absolute;left:44px;top:935px;width:450px;height:516px;}.tr h3{position:absolute;left:682px;top:1200px;width:400px;}.tr .tbl{position:absolute;left:648px;top:1240px;width:540px;}.sv .lbl{position:absolute;left:84px;top:283px;}.sv ol{position:absolute;left:83px;top:316px;width:1034px;}.sv .a{position:absolute;left:610px;top:98px;width:411px;height:509px;}.sv .more{position:absolute;left:917px;top:707px;width:200px;}.gt h2{position:absolute;left:7px;top:328px;width:520px;}.gt .s2{position:absolute;left:10px;top:399px;width:500px;}.gt .enq{position:absolute;left:7px;top:492px;}.gt .a{position:absolute;left:545px;top:66px;width:584px;height:713px;}.ft .ex{position:absolute;left:13px;top:36px;width:330px;}.ft .mono{position:absolute;left:530px;top:35px;width:140px;height:106px;}.ft .about{position:absolute;left:483px;top:174px;width:236px;}.ft .av{position:absolute;left:852px;top:36px;width:335px;}.ft .th{position:absolute;left:401px;top:278px;width:400px;height:96px;}.ft .bot{position:absolute;left:13px;top:414px;width:1174px;}.fw .cv{height:955px}.qt .cv{height:775px}.ts .cv{height:568px}.tr .cv{height:1541px}.sv .cv{height:825px}.gt .cv{height:841px}.ft .cv{height:440px}.gal .g1{left:19.447vw;top:1.818vw;width:21.581vw}.gal .g1 img{height:25.613vw}.gal .g2{left:33.518vw;top:47.273vw;width:15.494vw}.gal .g2 img{height:21.265vw}.gal .g3{left:46.008vw;top:10.593vw;width:19.209vw}.gal .g3 img{height:23.794vw}.gal .g4{left:71.225vw;top:0.000vw;width:16.364vw}.gal .g4 img{height:20.553vw}.gal .g5{left:58.893vw;top:40.791vw;width:17.787vw}.gal .g5 img{height:21.265vw}.gal .g6{left:44.585vw;top:95.415vw;width:19.289vw}.gal .g6 img{height:23.004vw}.gal .g7{left:73.834vw;top:78.814vw;width:23.004vw}.gal .g7 img{height:27.510vw}.gal .g8{left:3.162vw;top:119.447vw;width:23.004vw}.gal .g8 img{height:27.352vw}.gal .g9{left:57.391vw;top:126.403vw;width:17.391vw}.gal .g9 img{height:21.818vw}.gal .g10{left:24.032vw;top:195.968vw;width:29.407vw}.gal .g11{left:64.901vw;top:156.047vw;width:20.000vw}.gal .g11 img{height:24.822vw}.gal .g12{left:69.881vw;top:205.375vw;width:21.265vw}.gal .g12 img{height:25.296vw}.gal .g13{left:9.881vw;top:80.711vw;width:24.980vw}.gal .g14{left:54.625vw;top:243.399vw;width:16.838vw}.gal .g14 img{height:21.581vw}.gal .g15{left:9.881vw;top:238.735vw;width:24.901vw}.gal .ph1{left:66.482vw;top:25.929vw;width:26.087vw}.gal .ph2{left:52.253vw;top:66.403vw;width:26.087vw}.gal .ph3{left:64.822vw;top:110.119vw;width:28.458vw}.gal .ph4{left:39.763vw;top:153.913vw;width:26.087vw}}
 @media (max-width:760px){
-  :root{--m:16px;--mast:27vw}
-  .mast{height:calc(var(--mast) + 30px)}
-  .mast .mi{display:none}
-  .mast .menu,.mast .ct{top:16px;font-size:13px}.mast .menu{left:16px}.mast .ct{right:16px}
-  .mast .name{top:38px;font-size:17.4vw}
-  .hero{height:auto;min-height:0;padding:calc(var(--mast) + 26px) 0 0}
-  .hero .ph{position:static;transform:none;width:62%;margin:0 auto}
-  .hero .ph img{height:auto;min-height:0}
-  .hero h1{position:static;margin-top:44px}
-  .st{font-size:24px}
-  .sc{display:block}
-  .sc>*{margin-top:70px!important;height:auto!important}
-  .a1{width:44%}.a2{width:78%;margin-left:auto}.a3{display:none}.b1{width:66%}.b2{width:54%;margin-left:auto}.c1{width:84%}.c2{width:40%;margin-left:auto}.d1{width:70%;margin-left:auto}.d2{width:58%}.e1{width:88%}.e2{width:60%;margin-left:auto}
-  .logos{margin-top:110px}.logos div{gap:22px 36px}.logos img{height:19px}
-  .big{padding-top:110px}.big .st{font-size:26px}.big .ph{width:44%}
-  .quo{padding-top:80px}.quo .two .ph{width:42%}
-  .ab,.sv{padding-top:110px}
-  .ab .p1{width:70%;margin-top:0!important}
-  .sv .tx{margin-top:0!important}
-  .dark{margin-top:110px;padding:96px var(--m)}.dark .st{font-size:38px}
-  .bk{padding-top:96px}.bk .sc{display:flex;flex-direction:column-reverse}.bk .p1{width:60%}.bk .r{margin-top:0!important}
+  .top .menu,.top .ct{display:none}
+  .top .burger{display:block;position:absolute;top:24px;right:16px;width:34px;height:22px}
+  .top .burger::before,.top .burger::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--ink)}
+  .top .burger::before{top:6px}.top .burger::after{top:15px}
+  .logo{height:46vw}
+  .logo .mi{display:none}
+  .logo .name{top:17vw;font-size:21.6vw}
+  .hero{height:100svh;min-height:600px}
+  .hero .im{top:33.6vw;width:41.5vw;height:60vw}
+  .tag{bottom:36px}.tag.lb{font-size:11px;line-height:1.15}
+  .gal{height:950vw}
+  .gal .st{font-size:4.53vw}
+  .gal figcaption{font-size:2.5vw;margin-top:2vw}
+  .fi .set{gap:54px;padding-right:54px}.fi img{height:26px}
+  .cv{width:auto;zoom:1;padding:0 20px}
+  .ln{display:none}
+  .fw .cv{padding-top:70px;padding-bottom:26px}
+  .fw h2{font-size:38px;line-height:1.05;margin-bottom:54px}
+  .fw .row{display:grid;grid-template-columns:25fr 40fr 25fr;gap:6px;margin:0 -8px}
+  .fw .row .im{height:60vw}
+  .fw .mid{display:block;margin:22px auto 60px;width:max-content}
+  .fw .names li{font-size:14px;margin-bottom:26px}
+  .fw .all{display:block;width:max-content;margin-left:auto;font-size:14px}
+  .qt .cv{padding:20px 0 0;display:grid;grid-template-columns:34vw 1fr 22vw 16vw}
+  .qt .a{grid-column:1;height:45vw}.qt .b{grid-column:3;height:28vw}
+  .qt .st{grid-column:1/-1;font-size:27px;margin:76px 20px 64px}
+  .qt .c{grid-column:3/5;height:44vw;margin-bottom:-1px}
+  .ts .cv{padding-top:62px;padding-bottom:26px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .ts .lb0{grid-column:1/-1;font-size:15px;margin-bottom:52px}
+  .ts .a,.ts .b{height:50vw;margin:0 6px}
+  .ts .q{grid-column:1/-1;margin-top:30px}
+  .ts blockquote{font-size:14px;line-height:1.45}
+  .ts .who{font-size:21px;margin-top:20px}
+  .ts .back,.ts .next{margin-top:60px;font-size:12px}
+  .ts .back{justify-self:start}.ts .next{justify-self:end}
+  .tr .cv{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column}
+  .tr h2{font-size:42px;line-height:1.05;margin-bottom:54px}
+  .tr .a{height:66vw;order:1}
+  .tr .body{order:2;margin:26px 0 44px;font-size:14px}
+  .tr h3{order:3;font-size:30px;border-top:1px solid var(--ink);margin:0 -20px;padding:76px 20px 18px}
+  .tr .tbl{order:4}.tr .tbl div{padding:14px 0 8px}
+  .tr .lbl{order:5;margin:56px 0 22px;font-size:15px}
+  .tr .five{order:6;flex-wrap:wrap;justify-content:flex-start;gap:16px 34px;margin:0 -20px;padding:22px 20px}
+  .tr .b{order:7;height:112vw;margin-top:90px}
+  .sv .cv{padding-top:76px;padding-bottom:70px;display:flex;flex-direction:column}
+  .sv .lbl{margin:0 24px 46px;font-size:13px}
+  .sv ol li{height:auto;padding:22px 0 26px;font-size:26px;align-items:flex-end}
+  .sv ol li span{order:-1;padding:0 0 4px;width:16px}
+  .sv .a{height:112vw;margin-top:62px}
+  .sv .more{align-self:center;margin-top:44px;font-size:14px}
+  .gt .cv{padding-top:64px;padding-bottom:70px;display:flex;flex-direction:column}
+  .gt h2{font-size:40px;margin:0 20px 54px}
+  .gt .a{order:2;height:108vw;margin:0 10px}
+  .gt .s2{order:3;font-size:24px;margin:32px 20px 0}
+  .gt .enq{order:4;align-self:center;margin-top:44px;font-size:15px}
+  .bk{padding:70px 0}
+  .bk .in{grid-template-columns:1fr;gap:36px}
   form.lead{grid-template-columns:1fr}
-  footer{margin-top:110px}
-  footer .gr{grid-template-columns:1fr}footer .gr>div{padding:30px var(--m)}footer .gr>div+div{border-left:0;border-top:1px solid var(--line)}
-  footer .bot{flex-direction:column;gap:8px;padding:20px var(--m)}
-}
-</style>
+  .ft .cv{padding:0}
+  .ft .v{display:none}
+  .ft .cv{display:flex;flex-direction:column}
+  .ft .ex{order:1;border-bottom:1px solid var(--ink)}
+  .ft .ex h3{display:none}
+  .ft .ex div{grid-template-columns:1fr 1fr;text-align:center}
+  .ft .ex a{border:0;margin:0;padding:22px 0;text-align:center!important;font-size:15px}
+  .ft .mono{order:2;font-size:90px;line-height:1;padding:26px 0 30px;border-bottom:1px solid var(--ink)}
+  .ft .th{order:3;grid-template-columns:repeat(4,1fr);gap:8px;padding:18px 18px;border-bottom:1px solid var(--ink)}
+  .ft .th .im{height:21vw}
+  .ft .av{order:4;padding:24px 18px 60px;border-bottom:1px solid var(--ink)}
+  .ft .av p{font-size:15px}.ft .av h3{font-size:15px}
+  .ft .about{order:5;font-size:14px;padding:20px 30px;border-bottom:1px solid var(--ink)}
+  .ft .bot{order:6;padding:18px;font-size:10px;flex-wrap:wrap;gap:8px}
+.gal .g1{left:0.000vw;top:6.667vw;width:50.133vw}.gal .g1 img{height:59.467vw}.gal .g2{left:-1.333vw;top:229.067vw;width:42.933vw}.gal .g2 img{height:50.133vw}.gal .g3{left:9.333vw;top:137.067vw;width:52.533vw}.gal .g3 img{height:65.067vw}.gal .g4{left:56.800vw;top:70.400vw;width:39.467vw}.gal .g4 img{height:56.267vw}.gal .g5{left:61.600vw;top:258.400vw;width:38.400vw}.gal .g5 img{height:50.933vw}.gal .g6{left:0.000vw;top:453.067vw;width:41.600vw}.gal .g6 img{height:52.533vw}.gal .g7{left:7.467vw;top:318.933vw;width:39.733vw}.gal .g7 img{height:47.467vw}.gal .g8{left:50.133vw;top:516.267vw;width:49.867vw}.gal .g8 img{height:63.733vw}.gal .g9{left:56.800vw;top:612.267vw;width:33.067vw}.gal .g9 img{height:48.000vw}.gal .g10{left:21.867vw;top:717.600vw;width:78.133vw}.gal .g10 img{height:auto}.gal .g11{left:6.933vw;top:639.733vw;width:41.067vw}.gal .g11 img{height:48.000vw}.gal .g12{left:53.333vw;top:385.067vw;width:46.667vw}.gal .g12 img{height:60.000vw}.gal .g13{left:0.000vw;top:800.000vw;width:56.000vw}.gal .g13 img{height:auto}.gal .g14{left:0.000vw;top:877.333vw;width:41.600vw}.gal .g14 img{height:53.333vw}.gal .g15{left:50.667vw;top:850.667vw;width:49.333vw}.gal .g15 img{height:auto}.gal .ph1{left:53.867vw;top:7.733vw;width:45.333vw}.gal .ph2{left:3.200vw;top:373.333vw;width:48.000vw}.gal .ph3{left:45.333vw;top:452.267vw;width:53.333vw}.gal .ph4{left:51.467vw;top:668.000vw;width:48.000vw}}</style>
 </head>
-<body>
-<header class="mast"><a class="menu" href="#offer">Offer</a><div class="mi lb"><span>Editorial wedding photography</span><span>Since 2010</span><span>Based in Mexico City</span></div><a class="ct" href="#book">Contact</a><div class="name">Luis Calderón</div></header>
+<body id="top">
+<header class="top"><button class="menu" id="mo">Menu</button><a class="ct" href="#book">Contact</a><button class="burger" id="mo2" aria-label="Menu"></button></header>
+<div class="logo" id="logo"><div class="mi lb"><span>Editorial wedding photography</span><span>Mexico City</span><span>Three founding dates</span></div><div class="name">Luis Calderón</div></div>
+<nav class="nav2" id="nav2" aria-label="Menu"><button id="mc">Close</button><a href="#wedding">The wedding</a><a href="#offer">Founding rate</a><a href="#how">How it works</a><a href="#book">Contact</a></nav>
+<p class="tag lb" id="tag">Getting married in Mexico?<br>Your photographer is already here.</p>
 <main>
-<section class="hero">
-  <figure class="ph "><picture><source type="image/webp" srcset="../assets/weddings/hero-mobile-750.webp 750w, ../assets/weddings/hero-mobile-1143.webp 1143w" sizes="(max-width:760px) 62vw, 21vw"><img src="../assets/weddings/hero-mobile-1143.jpg" alt="Bride and groom in Mexico City, her veil flying in the wind" fetchpriority="high" decoding="async"></picture></figure>
-  <h1 class="lb">Getting married in Mexico?<br>Your photographer is already here.</h1>
+<section class="hero"><figure class="im "><picture><source type="image/webp" srcset="../assets/weddings/hero-mobile-750.webp 750w, ../assets/weddings/hero-mobile-1143.webp 1143w" sizes="(max-width:760px) 42vw, 22vw"><img src="../assets/weddings/hero-mobile-1143.jpg" alt="Bride and groom in Mexico City, her veil flying in the wind" fetchpriority="high" decoding="async"></picture></figure></section>
+<section class="gal" id="wedding">
+  <figure class="im g1" data-k="-0.07"><picture><source type="image/webp" srcset="../assets/weddings/veil-640.webp 640w, ../assets/weddings/veil-1142.webp 1142w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/veil-1142.jpg" alt="Bride with her veil, the groom behind her" loading="lazy" decoding="async"></picture></figure>
+  <figure class="im g2" data-k="-0.07"><picture><source type="image/webp" srcset="../assets/weddings/garden-640.webp 640w, ../assets/weddings/garden-1142.webp 1142w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/garden-1142.jpg" alt="Bride and groom in a garden" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
+  <figure class="im g3" data-k="0.05"><picture><source type="image/webp" srcset="../assets/portfolio/velo-800.webp 800w, ../assets/portfolio/velo-1200.webp 1200w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/portfolio/velo-1200.jpg" alt="Editorial portrait with a veil" loading="lazy" decoding="async"></picture></figure>
+  <figure class="im g4"><picture><source type="image/webp" srcset="../assets/portfolio/terraza-800.webp 800w, ../assets/portfolio/terraza-1200.webp 1200w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/portfolio/terraza-1200.jpg" alt="Editorial portrait on a terrace" loading="lazy" decoding="async"></picture></figure>
+  <figure class="im g5"><picture><source type="image/webp" srcset="../assets/weddings/silhouette-640.webp 640w, ../assets/weddings/silhouette-1142.webp 1142w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/silhouette-1142.jpg" alt="Bride in silhouette at the monument" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
+  <figure class="im g6" data-k="-0.07"><picture><source type="image/webp" srcset="../assets/portfolio/estampado-800.webp 800w, ../assets/portfolio/estampado-1200.webp 1200w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/portfolio/estampado-1200.jpg" alt="Editorial portrait in a printed dress" loading="lazy" decoding="async"></picture><figcaption>19°24′52″N 99°10′18″W</figcaption></figure>
+  <figure class="im g7" data-k="0.05"><picture><source type="image/webp" srcset="../assets/weddings/eyes-640.webp 640w, ../assets/weddings/eyes-1280.webp 1280w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/eyes-1280.jpg" alt="Bride and groom, close portrait" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
+  <figure class="im g8" data-k="0.05"><picture><source type="image/webp" srcset="../assets/weddings/angel-640.webp 640w, ../assets/weddings/angel-1066.webp 1066w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/angel-1066.jpg" alt="Bride and groom under the monument" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
+  <figure class="im g9"><picture><source type="image/webp" srcset="../assets/portfolio/mabel-800.webp 800w, ../assets/portfolio/mabel-1200.webp 1200w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/portfolio/mabel-1200.jpg" alt="Editorial portrait of a woman" loading="lazy" decoding="async"></picture><figcaption>19°25′10″N 99°09′44″W</figcaption></figure>
+  <figure class="im g10" data-k="0.05"><picture><source type="image/webp" srcset="../assets/weddings/joy-800.webp 800w, ../assets/weddings/joy-1600.webp 1600w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/joy-1600.jpg" alt="Bride and groom laughing as they walk" loading="lazy" decoding="async"></picture><figcaption>19°25′41″N 99°10′01″W</figcaption></figure>
+  <figure class="im g11" data-k="-0.07"><picture><source type="image/webp" srcset="../assets/weddings/steps-640.webp 640w, ../assets/weddings/steps-1142.webp 1142w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/steps-1142.jpg" alt="Bride and groom on stone steps" loading="lazy" decoding="async"></picture><figcaption>19°26′06″N 99°08′00″W</figcaption></figure>
+  <figure class="im g12"><picture><source type="image/webp" srcset="../assets/portfolio/rio-800.webp 800w, ../assets/portfolio/rio-1200.webp 1200w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/portfolio/rio-1200.jpg" alt="Editorial portrait by a canal" loading="lazy" decoding="async"></picture><figcaption>19°25′58″N 99°11′12″W</figcaption></figure>
+  <figure class="im g13"><picture><source type="image/webp" srcset="../assets/weddings/smile-800.webp 800w, ../assets/weddings/smile-1600.webp 1600w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/smile-1600.jpg" alt="Bride smiling at the groom" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
+  <figure class="im g14" data-k="0.05"><picture><source type="image/webp" srcset="../assets/film/portrait-0020-480.webp 480w, ../assets/film/portrait-0020-800.webp 800w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/film/portrait-0020-800.jpg" alt="Portrait on film" loading="lazy" decoding="async"></picture><figcaption>19°24′40″N 99°09′50″W</figcaption></figure>
+  <figure class="im g15" data-k="-0.07"><picture><source type="image/webp" srcset="../assets/weddings/monument-800.webp 800w, ../assets/weddings/monument-1600.webp 1600w" sizes="(max-width:760px) 55vw, 30vw"><img src="../assets/weddings/monument-1600.jpg" alt="Bride and groom at the monument" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
+  <p class="st ph ph1"><span>For couples</span><span>marrying in Mexico</span><span>who want it to look</span><span>like a magazine.</span></p>
+  <p class="st ph ph2"><span>Who don't know</span><span>how to pose,</span><span>and don't</span><span>need to.</span></p>
+  <p class="st ph ph3"><span>Who want</span><span>a photographer</span><span>already home:</span><span>no flights, no permits.</span></p>
+  <p class="st ph ph4"><span>Who want to</span><span>enjoy each other,</span><span>and let Luis</span><span>direct the rest.</span></p>
+  
 </section>
-<section class="sc" id="wedding">
-  <figure class="ph a1 bl"><picture><source type="image/webp" srcset="../assets/weddings/garden-640.webp 640w, ../assets/weddings/garden-1142.webp 1142w" sizes="(max-width:760px) 44vw, 16vw"><img src="../assets/weddings/garden-1142.jpg" alt="Bride and groom in a garden" loading="lazy" decoding="async"></picture></figure>
-  <figure class="ph a2"><picture><source type="image/webp" srcset="../assets/weddings/veil-640.webp 640w, ../assets/weddings/veil-1142.webp 1142w" sizes="(max-width:760px) 78vw, 32vw"><img src="../assets/weddings/veil-1142.jpg" alt="Bride with her veil, the groom behind her" loading="lazy" decoding="async"></picture></figure>
-  <div class="a3"></div>
-  <p class="st t1">For couples<br>marrying in Mexico<br>who want it to look<br>like a magazine.</p>
-  <figure class="ph b1"><picture><source type="image/webp" srcset="../assets/weddings/joy-800.webp 800w, ../assets/weddings/joy-1600.webp 1600w" sizes="(max-width:760px) 66vw, 32vw"><img src="../assets/weddings/joy-1600.jpg" alt="Bride and groom laughing as they walk" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
-  <figure class="ph b2"><picture><source type="image/webp" srcset="../assets/weddings/smile-800.webp 800w, ../assets/weddings/smile-1600.webp 1600w" sizes="(max-width:760px) 54vw, 32vw"><img src="../assets/weddings/smile-1600.jpg" alt="Bride smiling at the groom" loading="lazy" decoding="async"></picture><figcaption>19°26′06″N 99°08′00″W</figcaption></figure>
-  <p class="st t2">Who don't know<br>how to pose,<br>and don't<br>need to.</p>
-  <figure class="ph c1"><picture><source type="image/webp" srcset="../assets/portfolio/estampado-800.webp 800w, ../assets/portfolio/estampado-1200.webp 1200w" sizes="(max-width:760px) 84vw, 32vw"><img src="../assets/portfolio/estampado-1200.jpg" alt="Editorial portrait in a printed dress" loading="lazy" decoding="async"></picture><figcaption>19°24′52″N 99°10′18″W</figcaption></figure>
-  <figure class="ph c2 br"><picture><source type="image/webp" srcset="../assets/weddings/silhouette-640.webp 640w, ../assets/weddings/silhouette-1142.webp 1142w" sizes="(max-width:760px) 40vw, 16vw"><img src="../assets/weddings/silhouette-1142.jpg" alt="Bride in silhouette" loading="lazy" decoding="async"></picture></figure>
-  <p class="st t3">Who want<br>a photographer<br>already home:<br>no flights, no permits.</p>
-  <figure class="ph d1"><picture><source type="image/webp" srcset="../assets/weddings/steps-640.webp 640w, ../assets/weddings/steps-1142.webp 1142w" sizes="(max-width:760px) 70vw, 32vw"><img src="../assets/weddings/steps-1142.jpg" alt="Bride and groom on stone steps" loading="lazy" decoding="async"></picture><figcaption>19°25′37″N 99°10′03″W</figcaption></figure>
-  <p class="st t4">Who want to<br>enjoy each other,<br>and let Luis<br>direct the rest.</p>
-  <figure class="ph d2 br"><picture><source type="image/webp" srcset="../assets/portfolio/terraza-800.webp 800w, ../assets/portfolio/terraza-1200.webp 1200w" sizes="(max-width:760px) 58vw, 32vw"><img src="../assets/portfolio/terraza-1200.jpg" alt="Editorial portrait on a terrace" loading="lazy" decoding="async"></picture></figure>
-  <figure class="ph e1 bl"><picture><source type="image/webp" srcset="../assets/weddings/hero-desktop-1000.webp 1000w, ../assets/weddings/hero-desktop-1600.webp 1600w" sizes="(max-width:760px) 88vw, 40vw"><img src="../assets/weddings/hero-desktop-1600.jpg" alt="Bride and groom walking, he carries her veil" loading="lazy" decoding="async"></picture></figure>
-  <figure class="ph e2"><picture><source type="image/webp" srcset="../assets/portfolio/mabel-800.webp 800w, ../assets/portfolio/mabel-1200.webp 1200w" sizes="(max-width:760px) 60vw, 32vw"><img src="../assets/portfolio/mabel-1200.jpg" alt="Editorial portrait of a woman" loading="lazy" decoding="async"></picture><figcaption>19°25′10″N 99°09′44″W</figcaption></figure>
-</section>
-<div class="logos"><p class="lb">Covers and campaigns for</p><div><img src="../assets/logos/amazon.svg" alt="Amazon" loading="lazy"><img src="../assets/logos/forbes-mexico.svg" alt="Forbes México" loading="lazy"><img src="../assets/logos/gatorade.svg" alt="Gatorade" loading="lazy"><img src="../assets/logos/jose-cuervo.svg" alt="José Cuervo" loading="lazy"><img src="../assets/logos/fruit-of-the-loom.svg" alt="Fruit of the Loom" loading="lazy"></div></div>
-<section class="big">
-  <p class="st">Love your couple portraits,<br>or Luis shoots them again<br>before you fly home.<br>Free.</p>
-  <figure class="ph br"><picture><source type="image/webp" srcset="../assets/weddings/eyes-640.webp 640w, ../assets/weddings/eyes-1280.webp 1280w" sizes="(max-width:760px) 44vw, 15vw"><img src="../assets/weddings/eyes-1280.jpg" alt="Bride and groom, close portrait" loading="lazy" decoding="async"></picture></figure>
-  <div class="rule"></div>
-</section>
-<section class="quo">
-  <p class="lb">What clients say</p>
-  <div class="two"><figure class="ph "><picture><source type="image/webp" srcset="../assets/portfolio/leti-800.webp 800w, ../assets/portfolio/leti-1200.webp 1200w" sizes="150px"><img src="../assets/portfolio/leti-1200.jpg" alt="Portrait of Leti Santos" loading="lazy" decoding="async"></picture></figure><figure class="ph "><picture><source type="image/webp" srcset="../assets/portfolio/bigote-800.webp 800w, ../assets/portfolio/bigote-1200.webp 1200w" sizes="150px"><img src="../assets/portfolio/bigote-1200.jpg" alt="Editorial portrait" loading="lazy" decoding="async"></picture></figure></div>
-  <blockquote>“I love the confidence he gives you in front of the camera.”</blockquote>
-  <p class="lb who">Leti Santos · Public figure</p>
-  <blockquote style="margin-top:34px">“His work is impeccable, with an excellent command of light.”</blockquote>
-  <p class="lb who">José Carlos Muñoz · Image designer</p>
-  <blockquote style="margin-top:34px">“More than 15 years working with Luis. Excellent from start to finish.”</blockquote>
-  <p class="lb who">Karla Gil · Producer · Translated from Spanish</p>
-</section>
-<section class="sc ab" id="offer">
-  <figure class="ph p1"><picture><source type="image/webp" srcset="../assets/luis-calderon-480.webp 480w, ../assets/luis-calderon-800.webp 800w" sizes="(max-width:760px) 70vw, 32vw"><img src="../assets/luis-calderon-800.jpg" alt="Luis Calderón, photographer" loading="lazy" decoding="async"></picture></figure>
-  <div class="tx"><h2>Mexico is home</h2><p>I've photographed magazine covers and campaigns in Mexico City for more than fifteen years. Now I photograph a limited number of weddings, with the same care.</p><p>The founding rate is $3,000, for the first three couples.</p></div>
-  <div class="l1"><h2>What's included</h2><ol class="num"><li><span>01.</span>Luis in person, all day</li><li><span>02.</span>A second photographer</li><li><span>03.</span>A directed portrait session</li><li><span>04.</span>First photos within 72 hours</li><li><span>05.</span>Full gallery, color and black and white</li><li><span>06.</span>No travel fees in Mexico City</li></ol></div>
-  <div class="l2"><h2>Founding dates</h2><dl class="kv"><div><dt>Founding date 01</dt><dd>Open</dd></div><div><dt>Founding date 02</dt><dd>Open</dd></div><div><dt>Founding date 03</dt><dd>Open</dd></div></dl>
-  <h2 style="margin-top:90px">Founding gifts</h2><ol class="num"><li><span>01.</span>A welcome portrait session</li><li><span>02.</span>A portrait on real film</li><li><span>03.</span>A signed print, ready to frame</li><li><span>04.</span>Directed family portraits</li></ol></div>
-</section>
-<section class="sc sv">
-  <div class="tx"><p class="lb">How it works...</p>
-  <ol class="num"><li><span>01</span><div>Send your date<small>A reply within one business day.</small></div></li><li><span>02</span><div>Reserve it<small>Your agreement in English; a retainer holds the date.</small></div></li><li><span>03</span><div>Arrive and enjoy<small>Your plan is ready before you land.</small></div></li></ol></div>
-  <figure class="ph p1 br"><picture><source type="image/webp" srcset="../assets/weddings/monument-800.webp 800w, ../assets/weddings/monument-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw"><img src="../assets/weddings/monument-1600.jpg" alt="Bride and groom at the monument" loading="lazy" decoding="async"></picture></figure>
-</section>
-<section class="dark">
-  <p class="st">When is the day?</p>
-  <p class="price">Founding rate $3,000 · 3 of 3 dates open</p>
-  <a class="btn" href="#book">Check your date</a>
-</section>
-<section class="sc bk" id="book">
-  <figure class="ph p1"><picture><source type="image/webp" srcset="../assets/weddings/angel-640.webp 640w, ../assets/weddings/angel-1066.webp 1066w" sizes="(max-width:760px) 60vw, 32vw"><img src="../assets/weddings/angel-1066.jpg" alt="Bride and groom under the monument" loading="lazy" decoding="async"></picture></figure>
-  <div class="r"><h2 class="st">Check your date</h2><p>Luis answers within one business day.</p><form class="lead" id="leadForm" novalidate>
+<section class="fi"><p class="lb">Covers and campaigns for</p><div class="track"><div class="set"><img src="../assets/logos/amazon.svg" alt="Amazon"><img src="../assets/logos/forbes-mexico.svg" alt="Forbes México"><img src="../assets/logos/gatorade.svg" alt="Gatorade"><img src="../assets/logos/jose-cuervo.svg" alt="José Cuervo"><img src="../assets/logos/fruit-of-the-loom.svg" alt="Fruit of the Loom"><img src="../assets/logos/amazon.svg" alt="Amazon"><img src="../assets/logos/forbes-mexico.svg" alt="Forbes México"><img src="../assets/logos/gatorade.svg" alt="Gatorade"><img src="../assets/logos/jose-cuervo.svg" alt="José Cuervo"><img src="../assets/logos/fruit-of-the-loom.svg" alt="Fruit of the Loom"></div><div class="set" aria-hidden="true"><img src="../assets/logos/amazon.svg" aria-hidden="true" alt="Amazon"><img src="../assets/logos/forbes-mexico.svg" aria-hidden="true" alt="Forbes México"><img src="../assets/logos/gatorade.svg" aria-hidden="true" alt="Gatorade"><img src="../assets/logos/jose-cuervo.svg" aria-hidden="true" alt="José Cuervo"><img src="../assets/logos/fruit-of-the-loom.svg" aria-hidden="true" alt="Fruit of the Loom"><img src="../assets/logos/amazon.svg" aria-hidden="true" alt="Amazon"><img src="../assets/logos/forbes-mexico.svg" aria-hidden="true" alt="Forbes México"><img src="../assets/logos/gatorade.svg" aria-hidden="true" alt="Gatorade"><img src="../assets/logos/jose-cuervo.svg" aria-hidden="true" alt="José Cuervo"><img src="../assets/logos/fruit-of-the-loom.svg" aria-hidden="true" alt="Fruit of the Loom"></div></div></section>
+<section class="sec line fw"><div class="cv">
+  <h2>Covers, campaigns, weddings.</h2>
+  <div class="row"><figure class="im a"><picture><source type="image/webp" srcset="../assets/portfolio/leti-800.webp 800w, ../assets/portfolio/leti-1200.webp 1200w" sizes="(max-width:760px) 60vw, 30vw"><img src="../assets/portfolio/leti-1200.jpg" alt="Portrait of Leti Santos" loading="lazy" decoding="async"></picture></figure><figure class="im b"><picture><source type="image/webp" srcset="../assets/portfolio/hermanos-800.webp 800w, ../assets/portfolio/hermanos-1200.webp 1200w" sizes="(max-width:760px) 60vw, 30vw"><img src="../assets/portfolio/hermanos-1200.jpg" alt="Editorial portrait of two men" loading="lazy" decoding="async"></picture></figure><figure class="im c"><picture><source type="image/webp" srcset="../assets/film/portrait-0030-480.webp 480w, ../assets/film/portrait-0030-800.webp 800w" sizes="(max-width:760px) 60vw, 30vw"><img src="../assets/film/portrait-0030-800.jpg" alt="Portrait on film" loading="lazy" decoding="async"></picture></figure></div>
+  <a class="mid lb ul" href="#offer">See the founding rate</a>
+  <ul class="names"><li><span>Editorial</span></li><li>Campaigns</li><li>Portraits</li><li>Weddings</li></ul>
+  <a class="all ul" href="#book">Check your date</a>
+</div></section>
+<section class="sec line qt"><div class="cv">
+  <figure class="im a"><picture><source type="image/webp" srcset="../assets/weddings/veil-640.webp 640w, ../assets/weddings/veil-1142.webp 1142w" sizes="(max-width:760px) 34vw, 180px"><img src="../assets/weddings/veil-1142.jpg" alt="Bride with her veil" loading="lazy" decoding="async"></picture></figure><figure class="im b"><picture><source type="image/webp" srcset="../assets/film/portrait-0041-480.webp 480w, ../assets/film/portrait-0041-800.webp 800w" sizes="(max-width:760px) 22vw, 150px"><img src="../assets/film/portrait-0041-800.jpg" alt="Portrait on film" loading="lazy" decoding="async"></picture></figure>
+  <p class="st">Love your<br>couple portraits,<br>or Luis shoots them again<br>before you fly home.<br>Free.</p>
+  <figure class="im c"><picture><source type="image/webp" srcset="../assets/weddings/eyes-640.webp 640w, ../assets/weddings/eyes-1280.webp 1280w" sizes="(max-width:760px) 38vw, 185px"><img src="../assets/weddings/eyes-1280.jpg" alt="Bride and groom, close portrait" loading="lazy" decoding="async"></picture></figure>
+</div></section>
+<section class="sec line ts"><div class="cv">
+  <p class="lb lb0">What clients say</p>
+  <figure class="im a"><picture><source type="image/webp" srcset="../assets/portfolio/leti-800.webp 800w, ../assets/portfolio/leti-1200.webp 1200w" sizes="(max-width:760px) 44vw, 147px"><img src="../assets/portfolio/leti-1200.jpg" alt="Portrait of Leti Santos" loading="lazy" decoding="async"></picture></figure><figure class="im b"><picture><source type="image/webp" srcset="../assets/portfolio/terraza-800.webp 800w, ../assets/portfolio/terraza-1200.webp 1200w" sizes="(max-width:760px) 44vw, 147px"><img src="../assets/portfolio/terraza-1200.jpg" alt="Editorial portrait on a terrace" loading="lazy" decoding="async"></picture></figure>
+  <div class="q" aria-live="polite"><blockquote id="qt">“I love the confidence he gives you in front of the camera.”</blockquote><p class="who" id="qw">Leti Santos - Public figure</p></div>
+  <button class="back lb ul" id="qb">Back</button><button class="next lb ul" id="qn">Next</button>
+</div></section>
+<section class="sec tr" id="offer"><div class="cv">
+  <h2>Mexico is home</h2>
+  <div class="body"><p>I've photographed magazine covers and campaigns in Mexico City for more than fifteen years. Now I photograph a limited number of weddings, with the same care. No flights, no hotel, no work permit: I know the light here and I speak the language.</p><p>The founding rate is $3,000 for the first three couples, with no travel fees in Mexico City.</p></div>
+  <figure class="im a"><picture><source type="image/webp" srcset="../assets/luis-calderon-480.webp 480w, ../assets/luis-calderon-800.webp 800w" sizes="(max-width:760px) 90vw, 553px"><img src="../assets/luis-calderon-800.jpg" alt="Luis Calderón, photographer" loading="lazy" decoding="async"></picture></figure>
+  <p class="lbl lb">What's included</p>
+  <ol class="five"><li><span>01.</span>Luis, all day</li><li><span>02.</span>Second photographer</li><li><span>03.</span>Portrait session</li><li><span>04.</span>First photos in 72 hours</li><li><span>05.</span>Full gallery</li></ol>
+  <figure class="im b"><picture><source type="image/webp" srcset="../assets/weddings/steps-640.webp 640w, ../assets/weddings/steps-1142.webp 1142w" sizes="(max-width:760px) 90vw, 450px"><img src="../assets/weddings/steps-1142.jpg" alt="Bride and groom on stone steps" loading="lazy" decoding="async"></picture></figure>
+  <h3>Founding rate $3,000</h3>
+  <dl class="tbl lb"><div><dt>Dates open</dt><dd>3 of 3</dd></div><div><dt>Gift 01</dt><dd>Welcome portrait session</dd></div><div><dt>Gift 02</dt><dd>A portrait on real film</dd></div><div><dt>Gift 03</dt><dd>Signed print, ready to frame</dd></div><div><dt>Gift 04</dt><dd>Directed family portraits</dd></div></dl>
+</div></section>
+<section class="sec dark sv" id="how"><div class="cv">
+  <p class="lbl lb">How it works...</p>
+  <ol><li><span>01</span>Send your date</li><li><span>02</span>Reserve it</li><li><span>03</span>Arrive and enjoy</li></ol>
+  <figure class="im a"><picture><source type="image/webp" srcset="../assets/weddings/silhouette-640.webp 640w, ../assets/weddings/silhouette-1142.webp 1142w" sizes="(max-width:760px) 90vw, 411px"><img src="../assets/weddings/silhouette-1142.jpg" alt="Bride in silhouette at the monument" loading="lazy" decoding="async"></picture></figure>
+  <a class="more lb ul" href="#book">Check your date</a>
+</div></section>
+<section class="sec gt"><div class="cv">
+  <h2>When is the day?</h2>
+  <p class="s2">3 of 3 dates open.</p>
+  <a class="enq lb" href="#book"><b class="ul" style="font-weight:400">Enquire</b><span>⟶</span></a>
+  <figure class="im a"><picture><source type="image/webp" srcset="../assets/weddings/angel-640.webp 640w, ../assets/weddings/angel-1066.webp 1066w" sizes="(max-width:760px) 90vw, 584px"><img src="../assets/weddings/angel-1066.jpg" alt="Bride and groom under the monument" loading="lazy" decoding="async"></picture></figure>
+</div></section>
+<section class="bk" id="book"><div class="in">
+  <div><h2>Check your date</h2><p>Luis answers within one business day. Everything is online and in English: your inquiry, your agreement and your retainer.</p></div>
+  <form class="lead" id="leadForm" novalidate>
       <div><label for="date">Wedding date</label><input id="date" name="date" type="date"><span class="nodate"><input id="nodate" name="nodate" type="checkbox" value="yes"><label for="nodate">We don't have a date yet</label></span></div>
       <div><label for="names">Your names</label><input id="names" name="names" autocomplete="name" required></div>
       <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
@@ -244,21 +312,32 @@ footer .bot{display:flex;justify-content:space-between;padding:20px 44px}
         <span class="fine">No spam. Luis only uses this to answer you.</span>
       </div>
       <p class="full msg" id="msg" role="alert" hidden></p>
-    </form></div>
-</section>
+    </form>
+</div></section>
 </main>
-<footer>
-  <div class="gr">
-    <div><h3>Explore</h3><div class="lk lb"><a href="#wedding">The wedding</a><a href="#offer">Founding rate</a><a href="#offer">Included</a><a href="#book">Contact</a></div></div>
-    <div class="mid"><span class="mono">LC</span><p>Luis Calderón — editorial and campaign photographer based in Mexico City, now taking a limited number of weddings.</p></div>
-    <div class="last"><h3>Check my availability</h3><p>Planning a wedding in Mexico? Tell me your date and place: contact@luiscalderonphoto.com</p><a class="wr lb" href="#book">Write to me</a></div>
-  </div>
-  <div class="bot lb"><span>Layout test, not for publishing</span><span>Mexico City</span><span>Images by Luis Calderón</span></div>
-</footer>
+<footer class="sec ft"><div class="cv">
+  <span class="v" style="left:370px"></span><span class="v" style="left:829px"></span><span class="ln" style="top:261px"></span><span class="ln" style="top:393px"></span>
+  <div class="ex"><h3>Explore</h3><div class="lb"><a href="#wedding">The wedding</a><a href="#offer">Founding rate</a><a href="#offer">Included</a><a href="#how">How it works</a><a href="#book">Contact</a><a href="#top">Top</a></div></div>
+  <div class="mono" aria-hidden="true">LC</div>
+  <p class="about">Luis Calderón — editorial and campaign photographer based in Mexico City, now taking a limited number of weddings.</p>
+  <div class="av"><h3>Check my availability</h3><p>Planning a wedding in Mexico? Tell me your date and place: contact@luiscalderonphoto.com</p><a class="lb ul" href="#book">Write to me</a></div>
+  <div class="th"><figure class="im "><picture><source type="image/webp" srcset="../assets/weddings/joy-800.webp 800w, ../assets/weddings/joy-1600.webp 1600w" sizes="96px"><img src="../assets/weddings/joy-1600.jpg" alt="Bride and groom laughing" loading="lazy" decoding="async"></picture></figure><figure class="im "><picture><source type="image/webp" srcset="../assets/weddings/veil-640.webp 640w, ../assets/weddings/veil-1142.webp 1142w" sizes="96px"><img src="../assets/weddings/veil-1142.jpg" alt="Bride with her veil" loading="lazy" decoding="async"></picture></figure><figure class="im "><picture><source type="image/webp" srcset="../assets/portfolio/estampado-800.webp 800w, ../assets/portfolio/estampado-1200.webp 1200w" sizes="96px"><img src="../assets/portfolio/estampado-1200.jpg" alt="Editorial portrait" loading="lazy" decoding="async"></picture></figure><figure class="im "><picture><source type="image/webp" srcset="../assets/weddings/smile-800.webp 800w, ../assets/weddings/smile-1600.webp 1600w" sizes="96px"><img src="../assets/weddings/smile-1600.jpg" alt="Bride smiling" loading="lazy" decoding="async"></picture></figure></div>
+  <div class="bot lb"><span>Layout test, not for publishing</span><span>Mexico City</span><span>Images by: Luis Calderón</span></div>
+</div></footer>
 <script>
+const $=id=>document.getElementById(id);
 const today = new Date().toISOString().slice(0, 10);
 document.querySelectorAll('input[type=date]').forEach(i => i.min = today);
-const mast=document.querySelector('.mast'),lg=document.querySelector('.logos');const tg=()=>mast.classList.toggle('off',lg.getBoundingClientRect().top<mast.offsetHeight+40);addEventListener('scroll',tg,{passive:true});tg();
+const setZ=()=>document.documentElement.style.setProperty('--z',Math.min(1,innerWidth/1265));setZ();addEventListener('resize',setZ);
+const logo=$('logo'),tag=$('tag'),fw=document.querySelector('.fw'),par=[...document.querySelectorAll('[data-k]')],sp=[...document.querySelectorAll('.gal .st span')];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=false;
+function upd(){tk=false;const vh=innerHeight;logo.classList.toggle('off',fw.getBoundingClientRect().top<vh*.55);tag.classList.toggle('off',scrollY>vh*.35);
+  sp.forEach(s=>s.classList.toggle('on',s.getBoundingClientRect().top<vh*.62));
+  if(!rm)par.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom>-200&&r.top<vh+200)e.style.transform='translateY('+((r.top+r.height/2-vh/2)*parseFloat(e.dataset.k)).toFixed(1)+'px)';});}
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});upd();
+const nav=$('nav2');[$('mo'),$('mo2')].forEach(b=>b.addEventListener('click',()=>nav.classList.add('on')));$('mc').addEventListener('click',()=>nav.classList.remove('on'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('on')));
+const Q=[['“I love the confidence he gives you in front of the camera.”','Leti Santos - Public figure'],['“His work is impeccable, with an excellent command of light.”','José Carlos Muñoz - Image designer'],['“More than 15 years working with Luis. Excellent from start to finish.”','Karla Gil - Producer']];let qi=0;
+const showQ=d=>{qi=(qi+d+Q.length)%Q.length;$('qt').textContent=Q[qi][0];$('qw').textContent=Q[qi][1];};$('qb').addEventListener('click',()=>showQ(-1));$('qn').addEventListener('click',()=>showQ(1));
 // inquiry form (preview: no endpoint yet; connect the GHL webhook before launch)
 const form = document.getElementById('leadForm'), msg = document.getElementById('msg'), t0 = Date.now();
 form.addEventListener('submit', e => {
